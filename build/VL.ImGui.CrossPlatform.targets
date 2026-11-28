@@ -1,0 +1,59 @@
+<Project>
+  <!--
+    VL.ImGui.CrossPlatform: imported by NuGet into every project (and vvvv export) that references the package,
+    directly or through another package (buildTransitive).
+
+    1. When VL.ImGui ships its own libcimgui for a platform, this package's copy is dropped for that platform, so only
+       VL.ImGui's library is copied or published (no NETSDK1152 duplicate) and a message says this package is no longer
+       needed there.
+    2. A warning when the ImGui.NET.dll that VL.ImGui ships has another version than the one these natives were built
+       for: a mismatched cimgui crashes ImGui on macOS and Linux. Opt out with VLImGuiCrossPlatformCheck=false.
+
+    VLImGuiCrossPlatformImGuiNetVersion comes from build/VL.ImGui.CrossPlatform.props, written at pack time.
+  -->
+
+  <Target Name="_VLImGuiCrossPlatformStepAside" AfterTargets="ResolvePackageAssets">
+    <ItemGroup>
+      <!-- VL.ImGui's own libcimgui, per destination (runtimes/<rid>/native/... without a RID, the file name with one) -->
+      <_VLImGuiOwnNative Include="@(NativeCopyLocalItems);@(RuntimeTargetsCopyLocalItems)"
+                         Condition="'%(NuGetPackageId)' == 'VL.ImGui' And ('%(Filename)%(Extension)' == 'libcimgui.so' Or '%(Filename)%(Extension)' == 'libcimgui.dylib')" />
+
+      <_VLImGuiCrossPlatformNative Include="@(NativeCopyLocalItems);@(RuntimeTargetsCopyLocalItems)"
+                                   Condition="'%(NuGetPackageId)' == 'VL.ImGui.CrossPlatform'" />
+      <_VLImGuiCrossPlatformKept Include="@(_VLImGuiCrossPlatformNative)" />
+      <_VLImGuiCrossPlatformKept Remove="@(_VLImGuiOwnNative)" MatchOnMetadata="DestinationSubPath" MatchOnMetadataOptions="PathLike" />
+      <_VLImGuiCrossPlatformDropped Include="@(_VLImGuiCrossPlatformNative)" />
+      <_VLImGuiCrossPlatformDropped Remove="@(_VLImGuiCrossPlatformKept)" />
+
+      <NativeCopyLocalItems Remove="@(_VLImGuiCrossPlatformDropped)" />
+      <RuntimeTargetsCopyLocalItems Remove="@(_VLImGuiCrossPlatformDropped)" />
+    </ItemGroup>
+
+    <PropertyGroup>
+      <_VLImGuiCrossPlatformStepsAside Condition="'@(_VLImGuiCrossPlatformDropped)' != ''">true</_VLImGuiCrossPlatformStepsAside>
+      <_VLImGuiCrossPlatformInUse Condition="'@(_VLImGuiCrossPlatformKept)' != ''">true</_VLImGuiCrossPlatformInUse>
+    </PropertyGroup>
+    <!-- With a RuntimeIdentifier the destination is the bare file name; without one it is runtimes/<rid>/native/... -->
+    <Message Importance="high" Condition="'$(_VLImGuiCrossPlatformStepsAside)' == 'true' And '$(RuntimeIdentifier)' != ''"
+             Text="VL.ImGui ships its own libcimgui for $(RuntimeIdentifier); VL.ImGui.CrossPlatform is no longer needed and its copy is not used." />
+    <Message Importance="high" Condition="'$(_VLImGuiCrossPlatformStepsAside)' == 'true' And '$(RuntimeIdentifier)' == ''"
+             Text="VL.ImGui ships its own libcimgui (%(_VLImGuiCrossPlatformDropped.DestinationSubPath)); VL.ImGui.CrossPlatform's copy for that platform is not used." />
+  </Target>
+
+  <Target Name="_VLImGuiCrossPlatformCheckVersion" AfterTargets="_VLImGuiCrossPlatformStepAside"
+          Condition="'$(VLImGuiCrossPlatformCheck)' != 'false' And '$(_VLImGuiCrossPlatformInUse)' == 'true'">
+    <ItemGroup>
+      <_VLImGuiNetAssembly Include="@(RuntimeCopyLocalItems)"
+                           Condition="'%(NuGetPackageId)' == 'VL.ImGui' And '%(Filename)%(Extension)' == 'ImGui.NET.dll'" />
+    </ItemGroup>
+    <GetAssemblyIdentity AssemblyFiles="@(_VLImGuiNetAssembly->Distinct())" Condition="'@(_VLImGuiNetAssembly)' != ''">
+      <Output TaskParameter="Assemblies" ItemName="_VLImGuiNetIdentity" />
+    </GetAssemblyIdentity>
+    <PropertyGroup>
+      <_VLImGuiNetVersion>@(_VLImGuiNetIdentity->'%(Version)')</_VLImGuiNetVersion>
+    </PropertyGroup>
+    <Warning Code="VLIMGUICP001"
+             Condition="'$(_VLImGuiNetVersion)' != '' And '$(_VLImGuiNetVersion)' != '$(VLImGuiCrossPlatformImGuiNetVersion)'"
+             Text="VL.ImGui ships ImGui.NET $(_VLImGuiNetVersion), but the macOS/Linux libcimgui of VL.ImGui.CrossPlatform was built for ImGui.NET $(VLImGuiCrossPlatformImGuiNetVersion). ImGui will likely crash on macOS and Linux: update VL.ImGui.CrossPlatform to the version matching VL.ImGui. Set VLImGuiCrossPlatformCheck=false to silence this." />
+  </Target>
+</Project>

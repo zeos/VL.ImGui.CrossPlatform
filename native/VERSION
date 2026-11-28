@@ -1,0 +1,12 @@
+# Native cimgui sources for Linux and macOS. Shell-sourceable KEY=value lines.
+# native/check-version.sh fails when these differ from what the VL.ImGui package in Directory.Build.props (VLVersion)
+# was built with. runtimes/osx-arm64/native/libcimgui.dylib is built from these with
+# `native/build.sh osx-arm64 Release --install` on an Apple Silicon Mac, the Linux libraries with
+# `ZIG=<zig 0.13> native/build.sh linux-x64|linux-arm64 Release --install`.
+# IMGUI_NET_VERSION is also the package version and what build/VL.ImGui.CrossPlatform.targets compares with the
+# version of the ImGui.NET.dll that VL.ImGui ships (src/VL.ImGui.CrossPlatform.csproj reads it from here).
+STANDARDLIBS_COMMIT=ed61115fee0d246a3863d1c9b2da24a54e68dca2
+IMGUI_NET_VERSION=1.90.0.1
+IMGUI_VERSION=1.90.0
+NATIVEBUILD_REPO=https://github.com/vvvv/ImGui.NET-nativebuild.git
+NATIVEBUILD_COMMIT=95abfbcde12dd553ce561dca57c8672e68d46b40

@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <!-- The VL.ImGui version whose cimgui these natives match. native/check-version.sh reads this line. -->
+    <VLVersion>2026.8.0-0374-ga13b8c2c14</VLVersion>
+    <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
+  </PropertyGroup>
+</Project>

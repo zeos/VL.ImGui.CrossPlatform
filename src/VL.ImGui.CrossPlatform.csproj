@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Pack only: no assembly. The package holds runtimes/<rid>/native/libcimgui.*, a .vl document at the root so vvvv
+       lists it as a pack, and build/ + buildTransitive/ targets that step aside when VL.ImGui ships its own libcimgui. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <!-- NU5128: no lib/ on purpose. CS2008: no sources -->
+    <NoWarn>$(NoWarn);NU5128;CS2008</NoWarn>
+
+    <!-- The package version is the ImGui.NET version these natives match (native/VERSION) -->
+    <_NativeVersionFile>$([System.IO.File]::ReadAllText('$(RepoRoot)native\VERSION'))</_NativeVersionFile>
+    <ImGuiNetVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_NET_VERSION=[0-9.]+').Value.Replace('IMGUI_NET_VERSION=', ''))</ImGuiNetVersion>
+    <ImGuiVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_VERSION=[0-9.]+').Value.Replace('IMGUI_VERSION=', ''))</ImGuiVersion>
+
+    <PackageId>VL.ImGui.CrossPlatform</PackageId>
+    <Version>$(ImGuiNetVersion)</Version>
+    <Authors>zeos</Authors>
+    <Description>Native cimgui for vvvv's VL.ImGui on macOS arm64 and Linux x64/arm64: Dear ImGui $(ImGuiVersion), docking branch, with vvvv's thread-local context fork, built from vvvv/ImGui.NET-nativebuild 95abfbc. Windows natives come with VL.ImGui itself. Add it next to VL.ImGui; exports for macOS and Linux pick the library up. When VL.ImGui ships its own libcimgui for a platform, this package steps aside, and it warns when VL.ImGui's ImGui.NET version differs from the one it was built for.</Description>
+    <PackageTags>VL vvvv imgui</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\runtimes\**" Pack="true" PackagePath="runtimes\%(RecursiveDir)%(Filename)%(Extension)" />
+    <None Include="..\VL.ImGui.CrossPlatform.vl" Pack="true" PackagePath="\" />
+    <None Include="..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\LICENSE" Pack="true" PackagePath="\" />
+    <None Include="..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
+    <None Include="..\build\VL.ImGui.CrossPlatform.targets" Pack="true" PackagePath="build\;buildTransitive\" />
+    <None Include="$(IntermediateOutputPath)VL.ImGui.CrossPlatform.props" Pack="true" PackagePath="build\;buildTransitive\" Visible="false" />
+  </ItemGroup>
+
+  <!-- build/VL.ImGui.CrossPlatform.props: the ImGui.NET version the natives were built for, from native/VERSION -->
+  <Target Name="WriteVersionProps" BeforeTargets="_GetPackageFiles;GenerateNuspec">
+    <PropertyGroup>
+      <_VersionProps><![CDATA[<Project>
+  <PropertyGroup>
+    <!-- The ImGui.NET (and Dear ImGui) version the natives of VL.ImGui.CrossPlatform were built for -->
+    <VLImGuiCrossPlatformImGuiNetVersion>$(ImGuiNetVersion)</VLImGuiCrossPlatformImGuiNetVersion>
+    <VLImGuiCrossPlatformImGuiVersion>$(ImGuiVersion)</VLImGuiCrossPlatformImGuiVersion>
+  </PropertyGroup>
+</Project>
+]]></_VersionProps>
+    </PropertyGroup>
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <WriteLinesToFile File="$(IntermediateOutputPath)VL.ImGui.CrossPlatform.props" Lines="$(_VersionProps)" Overwrite="true" WriteOnlyWhenDifferent="true" />
+  </Target>
+
+</Project>

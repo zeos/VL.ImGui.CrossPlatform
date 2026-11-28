@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+artifacts/
+
+# native/build.sh
+native/.src/
+native/.build/

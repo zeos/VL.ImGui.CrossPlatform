@@ -1,0 +1,17 @@
+* text=auto
+
+*.sh          text eol=lf
+*.yml         text eol=lf
+*.command     text eol=lf
+native/VERSION text eol=lf
+
+*.so    binary
+*.dylib binary
+*.dll   binary
+*.png   binary
+*.jpg   binary
+*.ttf   binary
+*.wasm  binary
+# the built CanvasKit (tools/canvaskit): one minified line
+src/wwwroot/canvaskit.js -diff
+*.bat         text eol=crlf

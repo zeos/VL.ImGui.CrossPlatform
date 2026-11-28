@@ -1,0 +1,71 @@
+# Checks the pinned cimgui sources against VL.ImGui, checks and loads the committed libraries on each platform, and
+# rebuilds them (into artifacts/, never over runtimes/) to compare.
+name: native
+
+# Manual only
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  version-check:
+    name: Check native/VERSION against VL.ImGui
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: native/check-version.sh
+
+  test-committed:
+    name: Committed library ${{ matrix.rid }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: linux-x64
+            runner: ubuntu-latest
+          - rid: linux-arm64
+            runner: ubuntu-24.04-arm
+          - rid: osx-arm64
+            runner: macos-latest
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      # Exports, glibc ceiling, no libstdc++, then load it, create a context and read the version back
+      - run: native/test.sh ${{ matrix.rid }}
+
+  build:
+    name: Build ${{ matrix.rid }}
+    needs: version-check
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rid: linux-x64
+            runner: ubuntu-latest
+            zig: true
+          - rid: linux-arm64
+            runner: ubuntu-latest
+            zig: true
+          - rid: osx-arm64
+            runner: macos-latest
+            zig: false
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zig 0.13
+        if: ${{ matrix.zig }}
+        run: |
+          curl -fsSL https://ziglang.org/download/0.13.0/zig-linux-x86_64-0.13.0.tar.xz | tar -xJ -C /tmp
+          echo "ZIG=/tmp/zig-linux-x86_64-0.13.0/zig" >> "$GITHUB_ENV"
+      # Into artifacts/<rid>/native only; runtimes/ stays as committed
+      - run: native/build.sh ${{ matrix.rid }} Release
+      - name: Compare with the committed library
+        run: |
+          lib=$(ls artifacts/${{ matrix.rid }}/native/)
+          shasum -a 256 "artifacts/${{ matrix.rid }}/native/$lib" "runtimes/${{ matrix.rid }}/native/$lib"
