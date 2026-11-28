@@ -17,6 +17,13 @@ standardlibs=https://github.com/vvvv/VL.StandardLibs.git
 # shellcheck source=VERSION
 source "$here/VERSION"
 
+for tool in curl unzip git; do
+    if ! command -v "$tool" >/dev/null; then
+        echo "check-version.sh needs $tool" >&2
+        exit 1
+    fi
+done
+
 vl_version="${1:-$(sed -n 's:.*<VLVersion>\(.*\)</VLVersion>.*:\1:p' "$root/Directory.Build.props")}"
 if [ -z "$vl_version" ]; then
     echo "No VLVersion in Directory.Build.props" >&2
