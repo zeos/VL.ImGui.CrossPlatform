@@ -11,13 +11,16 @@
     <!-- NU5128: no lib/ on purpose. CS2008: no sources -->
     <NoWarn>$(NoWarn);NU5128;CS2008</NoWarn>
 
-    <!-- The package version is the ImGui.NET version these natives match (native/VERSION) -->
+    <!-- The package version is the ImGui.NET version these natives match (native/VERSION), with PackagePrerelease while
+         the package is a preview (empty for a release) -->
+    <PackagePrerelease>alpha.1</PackagePrerelease>
     <_NativeVersionFile>$([System.IO.File]::ReadAllText('$(RepoRoot)native\VERSION'))</_NativeVersionFile>
     <ImGuiNetVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_NET_VERSION=[0-9.]+').Value.Replace('IMGUI_NET_VERSION=', ''))</ImGuiNetVersion>
     <ImGuiVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_VERSION=[0-9.]+').Value.Replace('IMGUI_VERSION=', ''))</ImGuiVersion>
 
     <PackageId>VL.ImGui.CrossPlatform</PackageId>
     <Version>$(ImGuiNetVersion)</Version>
+    <Version Condition="'$(PackagePrerelease)' != ''">$(ImGuiNetVersion)-$(PackagePrerelease)</Version>
     <Authors>zeos</Authors>
     <Description>Native cimgui for vvvv's VL.ImGui on macOS arm64 and Linux x64/arm64: Dear ImGui $(ImGuiVersion), docking branch, with vvvv's thread-local context fork, built from vvvv/ImGui.NET-nativebuild 95abfbc. Windows natives come with VL.ImGui itself. Add it next to VL.ImGui; exports for macOS and Linux pick the library up. When VL.ImGui ships its own libcimgui for a platform, this package steps aside, and it warns when VL.ImGui's ImGui.NET version differs from the one it was built for.</Description>
     <PackageTags>VL vvvv imgui</PackageTags>
