@@ -7,3 +7,6 @@ artifacts/
 # native/build.sh
 native/.src/
 native/.build/
+
+# Build output vvvv loads from source (the .vl document forwards lib/net10.0)
+lib/

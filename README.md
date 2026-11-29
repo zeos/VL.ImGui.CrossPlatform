@@ -28,6 +28,23 @@ The package checks two things when a project that references it builds or export
   warns (`VLIMGUICP001`): ImGui will likely crash on macOS and Linux. Use the VL.ImGui.CrossPlatform version that
   matches your vvvv. Set the MSBuild property `VLImGuiCrossPlatformCheck` to `false` to turn the warning off.
 
+## Fonts
+
+VL.ImGui finds the region's fonts by family name through DirectWrite, which exists on Windows only. On macOS and Linux
+it falls back to ImGui's built-in 13 px bitmap font, not scaled with the display. Two nodes in the ImGui category fix
+that without changing VL.ImGui:
+
+- **FontSwap**: put it after the ImGui region's Layer output (or a Group with it). The region's Fonts pin then works on
+  every system: each FontConfig's family is looked up in the system's fonts (Windows names map to their usual
+  counterparts, e.g. Segoe UI to Helvetica Neue or DejaVu Sans, Consolas to Menlo or DejaVu Sans Mono) and built at its
+  size times the region's DIP factor, so text is sharp on Retina. Without a FontConfig the region gets the system's UI
+  font. On Windows it does nothing.
+- **FontFile (Cross-Platform)**: a font file that comes with the patch, under a Family Name. FontConfigs of that name
+  use it on every system (also on Windows), and its Typeface output is the same font for Skia text.
+
+The font swap acts only where VL.ImGui fell back to its bitmap font, or where a family is registered by FontFile, and
+builds the region's font atlas only when its fonts change.
+
 ## Rebuild
 
 The natives must be built from the same nativebuild commit as the VL.ImGui they run with; a mismatch crashes.

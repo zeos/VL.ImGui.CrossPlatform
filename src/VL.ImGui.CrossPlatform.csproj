@@ -1,19 +1,25 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Pack only: no assembly. The package holds runtimes/<rid>/native/libcimgui.*, a .vl document at the root so vvvv
-       lists it as a pack, and build/ + buildTransitive/ targets that step aside when VL.ImGui ships its own libcimgui. -->
+  <!-- The package holds runtimes/<rid>/native/libcimgui.* (vvvv's cimgui, built unchanged), the font nodes of
+       lib/net10.0/VL.ImGui.CrossPlatform.dll, a .vl document at the root that forwards them, and build/ + buildTransitive/
+       targets that step aside when VL.ImGui ships its own libcimgui. VL.ImGui and its dependencies come from vvvv: they
+       are compile references only, never a NuGet dependency. -->
   <PropertyGroup>
-    <TargetFramework>netstandard2.0</TargetFramework>
-    <IncludeBuildOutput>false</IncludeBuildOutput>
-    <EnableDefaultItems>false</EnableDefaultItems>
-    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <LangVersion>latest</LangVersion>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <!-- NU5128: no NuGet dependencies on purpose (vvvv brings VL.ImGui). CS1591: not every member documented -->
+    <NoWarn>$(NoWarn);CS1591;NU5128</NoWarn>
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
-    <!-- NU5128: no lib/ on purpose. CS2008: no sources -->
-    <NoWarn>$(NoWarn);NU5128;CS2008</NoWarn>
+    <!-- vvvv loads the .vl document at the repository root, which forwards lib/net10.0/VL.ImGui.CrossPlatform.dll -->
+    <OutputPath>..\lib\</OutputPath>
 
     <!-- The package version is the ImGui.NET version these natives match (native/VERSION), with PackagePrerelease while
          the package is a preview (empty for a release) -->
-    <PackagePrerelease>alpha.1</PackagePrerelease>
+    <PackagePrerelease>alpha.2</PackagePrerelease>
     <_NativeVersionFile>$([System.IO.File]::ReadAllText('$(RepoRoot)native\VERSION'))</_NativeVersionFile>
     <ImGuiNetVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_NET_VERSION=[0-9.]+').Value.Replace('IMGUI_NET_VERSION=', ''))</ImGuiNetVersion>
     <ImGuiVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_VERSION=[0-9.]+').Value.Replace('IMGUI_VERSION=', ''))</ImGuiVersion>
@@ -22,7 +28,7 @@
     <Version>$(ImGuiNetVersion)</Version>
     <Version Condition="'$(PackagePrerelease)' != ''">$(ImGuiNetVersion)-$(PackagePrerelease)</Version>
     <Authors>zeos</Authors>
-    <Description>Native cimgui for vvvv's VL.ImGui on macOS arm64 and Linux x64/arm64: Dear ImGui $(ImGuiVersion), docking branch, with vvvv's thread-local context fork, built from vvvv/ImGui.NET-nativebuild 95abfbc. Windows natives come with VL.ImGui itself. Add it next to VL.ImGui; exports for macOS and Linux pick the library up. When VL.ImGui ships its own libcimgui for a platform, this package steps aside, and it warns when VL.ImGui's ImGui.NET version differs from the one it was built for.</Description>
+    <Description>vvvv's VL.ImGui on macOS arm64 and Linux x64/arm64: native cimgui (Dear ImGui $(ImGuiVersion), docking branch, with vvvv's thread-local context fork, built unchanged from vvvv/ImGui.NET-nativebuild 95abfbc), and vector fonts for the ImGui region where VL.ImGui finds no font by name (FontSwap, Font File (Cross-Platform)). Windows natives come with VL.ImGui itself. Add it next to VL.ImGui; exports for macOS and Linux pick the library up. When VL.ImGui ships its own libcimgui for a platform, this package steps aside, and it warns when VL.ImGui's ImGui.NET version differs from the one it was built for.</Description>
     <PackageTags>VL vvvv imgui</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageProjectUrl>https://github.com/zeos/VL.ImGui.CrossPlatform</PackageProjectUrl>
@@ -30,6 +36,11 @@
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Compile only: vvvv brings VL.ImGui, VL.ImGui.Skia, VL.Skia, ImGui.NET and SkiaSharp at run time -->
+    <PackageReference Include="VL.ImGui.Skia" Version="$(VLVersion)" PrivateAssets="all" ExcludeAssets="runtime;native;build;buildTransitive;contentFiles" />
+  </ItemGroup>
 
   <ItemGroup>
     <None Include="..\runtimes\**" Pack="true" PackagePath="runtimes\%(RecursiveDir)%(Filename)%(Extension)" />
