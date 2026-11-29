@@ -25,6 +25,9 @@
     <Description>Native cimgui for vvvv's VL.ImGui on macOS arm64 and Linux x64/arm64: Dear ImGui $(ImGuiVersion), docking branch, with vvvv's thread-local context fork, built from vvvv/ImGui.NET-nativebuild 95abfbc. Windows natives come with VL.ImGui itself. Add it next to VL.ImGui; exports for macOS and Linux pick the library up. When VL.ImGui ships its own libcimgui for a platform, this package steps aside, and it warns when VL.ImGui's ImGui.NET version differs from the one it was built for.</Description>
     <PackageTags>VL vvvv imgui</PackageTags>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/zeos/VL.ImGui.CrossPlatform</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/zeos/VL.ImGui.CrossPlatform</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
   </PropertyGroup>
 
