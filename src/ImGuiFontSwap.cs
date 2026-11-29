@@ -39,9 +39,15 @@ public static class ImGuiFontSwap
     /// <summary>
     /// Finds the ImGui regions in <paramref name="root"/> (the region's Layer output, or a Group with it) and gives
     /// each the fonts it asks for when VL.ImGui fell back to its bitmap font. Call once per frame on the main thread,
-    /// after the region's Update. Returns how many regions had their fonts built again.
+    /// after the region's Update. VL.Skia.Renderer.CrossPlatform's renderers call it for their layer by name, with this
+    /// signature.
     /// </summary>
-    public static int Check(ILayer? root)
+    public static void Check(ILayer? root) => Swap(root);
+
+    /// <summary>
+    /// <see cref="Check"/>, returning how many regions had their fonts built again (0 most frames), e.g. to log the fonts.
+    /// </summary>
+    public static int Swap(ILayer? root)
     {
         if (root is null)
             return 0;
@@ -256,7 +262,7 @@ public static class ImGuiFontSwap
         {
             var family = config?.FamilyName.Value;
             var style = config?.FontStyle ?? FontStyle.Regular;
-            var bytes = FontLookup.Find(family, style, out var index, out _);
+            var bytes = FontLookup.Find(family, style, out var index, out var source);
             if (bytes is null)
                 return false;
             var size = Math.Clamp((config?.Size ?? 0.16f) * 100 /* hecto pixel */ * scaling, 1, short.MaxValue);
@@ -275,6 +281,9 @@ public static class ImGuiFontSwap
                 native->RasterizerMultiply = 1;
                 native->RasterizerDensity = 1;
                 var name = config?.ToString() ?? family ?? FontLookup.DefaultFamily;
+                // The requested font and the file or family it came from, for logs (ImGui keeps 39 bytes)
+                if (!string.IsNullOrEmpty(source))
+                    name = $"{Path.GetFileNameWithoutExtension(source)}: {name}";
                 var nameBytes = Encoding.UTF8.GetBytes(name);
                 var length = Math.Min(nameBytes.Length, 39);
                 for (var i = 0; i < length; i++)

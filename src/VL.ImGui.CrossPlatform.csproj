@@ -19,7 +19,7 @@
 
     <!-- The package version is the ImGui.NET version these natives match (native/VERSION), with PackagePrerelease while
          the package is a preview (empty for a release) -->
-    <PackagePrerelease>alpha.2</PackagePrerelease>
+    <PackagePrerelease>alpha.3</PackagePrerelease>
     <_NativeVersionFile>$([System.IO.File]::ReadAllText('$(RepoRoot)native\VERSION'))</_NativeVersionFile>
     <ImGuiNetVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_NET_VERSION=[0-9.]+').Value.Replace('IMGUI_NET_VERSION=', ''))</ImGuiNetVersion>
     <ImGuiVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_VERSION=[0-9.]+').Value.Replace('IMGUI_VERSION=', ''))</ImGuiVersion>

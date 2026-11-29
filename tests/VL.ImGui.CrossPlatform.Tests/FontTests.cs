@@ -107,8 +107,8 @@ public class FontTests(ITestOutputHelper output)
             region.Render(caller);
             region.Update(widget, false, fonts, false, null);
 
-            Assert.Equal(1, ImGuiFontSwap.Check(region));
-            Assert.Equal(0, ImGuiFontSwap.Check(region)); // once
+            Assert.Equal(1, ImGuiFontSwap.Swap(region));
+            Assert.Equal(0, ImGuiFontSwap.Swap(region)); // once
             var accessors = ImGuiFontSwap.Accessors.For(typeof(ToSkiaLayer))!;
             var io = accessors.Io(region);
             var scaling = accessors.FontScaling(region);

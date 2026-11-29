@@ -45,6 +45,9 @@ that without changing VL.ImGui:
 The font swap acts only where VL.ImGui fell back to its bitmap font, or where a family is registered by FontFile, and
 builds the region's font atlas only when its fonts change.
 
+Libraries that render ImGui regions themselves call `ImGuiFontSwap.Check(ILayer)` once per frame instead of the node.
+VL.Skia.Renderer.CrossPlatform's renderers do that for their layer, so a patch drawn by them needs no FontSwap node.
+
 ## Rebuild
 
 The natives must be built from the same nativebuild commit as the VL.ImGui they run with; a mismatch crashes.
