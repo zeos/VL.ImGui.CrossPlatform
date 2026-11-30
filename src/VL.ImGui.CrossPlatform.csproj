@@ -11,15 +11,14 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <LangVersion>latest</LangVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
-    <!-- NU5128: no NuGet dependencies on purpose (vvvv brings VL.ImGui). CS1591: not every member documented -->
+    <!-- NU5128: no lib dependency group for VL.ImGui on purpose (vvvv brings it). CS1591: not every member documented -->
     <NoWarn>$(NoWarn);CS1591;NU5128</NoWarn>
-    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <!-- vvvv loads the .vl document at the repository root, which forwards lib/net10.0/VL.ImGui.CrossPlatform.dll -->
     <OutputPath>..\lib\</OutputPath>
 
     <!-- The package version is the ImGui.NET version these natives match (native/VERSION), with PackagePrerelease while
          the package is a preview (empty for a release) -->
-    <PackagePrerelease>alpha.3</PackagePrerelease>
+    <PackagePrerelease></PackagePrerelease>
     <_NativeVersionFile>$([System.IO.File]::ReadAllText('$(RepoRoot)native\VERSION'))</_NativeVersionFile>
     <ImGuiNetVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_NET_VERSION=[0-9.]+').Value.Replace('IMGUI_NET_VERSION=', ''))</ImGuiNetVersion>
     <ImGuiVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_VERSION=[0-9.]+').Value.Replace('IMGUI_VERSION=', ''))</ImGuiVersion>
@@ -35,11 +34,18 @@
     <RepositoryUrl>https://github.com/zeos/VL.ImGui.CrossPlatform</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <!-- The release notes of this version (docs/release-notes/v<Version>.md), when there are any -->
+    <PackageReleaseNotes Condition="Exists('$(RepoRoot)docs/release-notes/v$(Version).md')">$([System.IO.File]::ReadAllText('$(RepoRoot)docs/release-notes/v$(Version).md'))</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
     <!-- Compile only: vvvv brings VL.ImGui, VL.ImGui.Skia, VL.Skia, ImGui.NET and SkiaSharp at run time -->
     <PackageReference Include="VL.ImGui.Skia" Version="$(VLVersion)" PrivateAssets="all" ExcludeAssets="runtime;native;build;buildTransitive;contentFiles" />
+    <!-- The one NuGet dependency: the companion renderer, so that adding this package brings Renderer (Cross-Platform) for
+         the demo and for windows on macOS and Linux. Nothing here uses it in code (no assembly reference); a class library
+         copies none of its files into lib/. -->
+    <PackageReference Include="VL.Skia.Renderer.CrossPlatform" Version="0.1.0" PrivateAssets="none" />
   </ItemGroup>
 
   <ItemGroup>
@@ -47,6 +53,8 @@
     <None Include="..\VL.ImGui.CrossPlatform.vl" Pack="true" PackagePath="\" />
     <None Include="..\README.md" Pack="true" PackagePath="\" />
     <None Include="..\LICENSE" Pack="true" PackagePath="\" />
+    <None Include="..\docs\images\icon.png" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\help\**" Pack="true" PackagePath="help\%(RecursiveDir)%(Filename)%(Extension)" />
     <None Include="..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
     <None Include="..\build\VL.ImGui.CrossPlatform.targets" Pack="true" PackagePath="build\;buildTransitive\" />
     <None Include="$(IntermediateOutputPath)VL.ImGui.CrossPlatform.props" Pack="true" PackagePath="build\;buildTransitive\" Visible="false" />

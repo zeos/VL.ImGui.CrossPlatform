@@ -3,5 +3,9 @@
     <!-- The VL.ImGui version whose cimgui these natives match. native/check-version.sh reads this line. -->
     <VLVersion>2026.8.0-0374-ga13b8c2c14</VLVersion>
     <RepoRoot>$(MSBuildThisFileDirectory)</RepoRoot>
+    <!-- Until VL.Skia.Renderer.CrossPlatform is on nuget.org: its package from a checkout next to this repository
+         (artifacts/pack), when there is one -->
+    <_VLSkiaRendererCheckout>$([MSBuild]::NormalizeDirectory('$(MSBuildThisFileDirectory)..', 'VL.Skia.CrossPlatform', 'artifacts', 'pack'))</_VLSkiaRendererCheckout>
+    <RestoreAdditionalProjectSources Condition="Exists('$(_VLSkiaRendererCheckout)')">$(RestoreAdditionalProjectSources);$(_VLSkiaRendererCheckout)</RestoreAdditionalProjectSources>
   </PropertyGroup>
 </Project>

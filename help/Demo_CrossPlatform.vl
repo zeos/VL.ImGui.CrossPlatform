@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Document xmlns:p="property" xmlns:r="reflection" Id="idGtqiRrGqCS03BcXNgWtu" LanguageVersion="2026.8.0-0374-ga13b8c2c14" Version="0.128">
+  <NugetDependency Id="cnXPmXhi3ztjRNsnKTyGn8" Location="VL.CoreLib" />
+  <NugetDependency Id="3vWfzi2xuBsDLrtf9mo6d6" Location="VL.ImGui.Skia" />
+  <NugetDependency Id="O2HGDUjSpjJAAbmkMxCOLY" Location="VL.ImGui.CrossPlatform" Version="1.90.0.1" />
+  <NugetDependency Id="jY4JqfXKak0d5G3WyAsU0i" Location="VL.Skia.Renderer.CrossPlatform" Version="0.1.0" />
+  <Patch Id="JtTcZz9gKQcmI5DA3UJq3q">
+    <Canvas Id="oBdaxkSi2kd8Cp3MKVwSh5" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
+    <Node Name="Application" Bounds="100,100" Id="dGE1rgpRAuXQrJzJkQSgvv">
+      <p:NodeReference>
+        <Choice Kind="ContainerDefinition" Name="Process" />
+        <FullNameCategoryReference ID="Primitive" />
+      </p:NodeReference>
+      <Patch Id="QoLoR93QAZJhZdoUvRLizs">
+        <Canvas Id="fwBMRaH9g0B7nKg4Exunlj" CanvasType="Group">
+          <Pad Id="re1kz9PeA1Xl1hV8okghVq" Bounds="40,30,520,31" ShowValueBox="true" isIOBox="true" Value="ImGui with a font that comes with the patch">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">15</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="dHhEgPvxUm0MomgtgzhclE" Bounds="40,70,520,63" ShowValueBox="true" isIOBox="true" Value="FontFile (Cross-Platform) registers Fonts/Inter-Regular.ttf, next to this patch, as the family Inter. The ImGui region asks for Inter in its Fonts pin and gets it on Windows, macOS and Linux, sharp at the display's scale. Exports take the Fonts folder along. Renderer (Cross-Platform), from VL.Skia.Renderer.CrossPlatform, draws the region; the text below shows what it runs on.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="25PIr8DgQvOSQnSrUBCGyZ" Bounds="240,160,320,30" ShowValueBox="true" isIOBox="true" Value="Inter is by the Inter Project Authors, under the SIL Open Font License 1.1 (Fonts/OFL.txt).">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Pad Id="W2DXu07EbSD5A7c8jAGUvy" Comment="Path" Bounds="62,160,160,15" ShowValueBox="true" isIOBox="true" Value="Fonts\Inter-Regular.ttf">
+            <p:TypeAnnotation LastCategoryFullName="IO" LastDependency="CoreLibBasics.vl">
+              <Choice Kind="TypeFlag" Name="Path" />
+            </p:TypeAnnotation>
+          </Pad>
+          <Node Bounds="40,200,185,19" Id="rxyiRen5r94IcnBvbsPAgV">
+            <p:NodeReference LastCategoryFullName="ImGui" LastDependency="VL.ImGui.CrossPlatform.dll">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="FontFile (Cross-Platform)" />
+            </p:NodeReference>
+            <Pin Id="tecD7UbxaOarHX1axRkUbO" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="e87nQJBLeDAarTBMbc5ZnM" Name="Family Name" Kind="InputPin" DefaultValue="Inter" />
+            <Pin Id="C4CRcLcOH2iqqvhPHyGYaO" Name="Path" Kind="InputPin" />
+            <Pin Id="NPrcQGL8NvflqowLbclegd" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Pad Id="0c8SBoX6j9Mm210hVd2qjI" Bounds="240,200,300,30" ShowValueBox="true" isIOBox="true" Value="Family Name: the name FontConfigs use for the file. Output: the same font as a Skia typeface.">
+            <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="TypeFlag" Name="String" />
+            </p:TypeAnnotation>
+            <p:ValueBoxSettings>
+              <p:fontsize p:Type="Int32">9</p:fontsize>
+              <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
+            </p:ValueBoxSettings>
+          </Pad>
+          <Node Bounds="40,260,105,19" Id="Y9ePAQphG37avY0iSYIPr0">
+            <p:NodeReference LastCategoryFullName="ImGui.Styling" LastDependency="VL.ImGui.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="FontConfig" />
+            </p:NodeReference>
+            <Pin Id="lV757kH3eEUCFRowCbii2L" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="qNRLXDh2xokEoJ3Jc9NY7K" Name="Family Name" Kind="InputPin" DefaultValue="Inter" />
+            <Pin Id="aQ8thuxezaXwwbQUrscZXw" Name="Font Style" Kind="InputPin" />
+            <Pin Id="SNcgrD1tch1e6J37teFFwk" Name="Size" Kind="InputPin" DefaultValue="0.18" />
+            <Pin Id="wxEG9Lguhezu1oOUQakuiD" Name="Name" Kind="InputPin" />
+            <Pin Id="wBxNz2ctOfWr15GKVjemNp" Name="Glyph Range" Kind="InputPin" />
+            <Pin Id="mx3hsyfZd9Iz9XYAgovV9u" Name="Custom Glypth Range" Kind="InputPin" />
+            <Pin Id="LlGTImvZnj4LVSB6wNZF1k" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="40,300,65,19" Id="6lA6h9m2R4wD5rEDDAUYmj">
+            <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <CategoryReference Kind="RecordType" Name="Spread" NeedsToBeDirectParent="true" />
+              <Choice Kind="OperationCallFlag" Name="FromValue" />
+            </p:NodeReference>
+            <Pin Id="zLee3t3Knz8n8ExfBkrEy3" Name="Input" Kind="InputPin" />
+            <Pin Id="HW9swlFAi8sKKl4fKEf73z" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="40,350,330,400" Id="5X2LnojQVSUI81c0kqqR1k">
+            <p:NodeReference LastCategoryFullName="Graphics.Skia.Layer" LastDependency="VL.ImGui.Skia.vl">
+              <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="ImGui" />
+            </p:NodeReference>
+            <Patch Id="Mi0Ho71rkzAbgBUuZfVOfk" ManuallySortedPins="true">
+              <Patch Id="ufKnLxGhZzYJ4nGc21ZaqK" Name="Create" ManuallySortedPins="true" />
+              <Patch Id="o4lLcNHvMTjjmnPstS0Fax" Name="Update" ManuallySortedPins="true" />
+              <Node Bounds="60,380,105,19" Id="W68INixsWW0FsgqL0QbgR8">
+                <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="ProcessAppFlag" Name="Text" />
+                  <CategoryReference Kind="Category" Name="Widgets" NeedsToBeDirectParent="true" />
+                </p:NodeReference>
+                <Pin Id="4Yeu9MsQxNOZeatMO21DWM" Name="Context" Kind="InputPin" />
+                <Pin Id="7FG210WluE1cefzmUHtPUg" Name="Text" Kind="InputPin" DefaultValue="Inter, from the Fonts folder next to the patch" />
+                <Pin Id="uqteXSIPimqktQ5ZtjxzGa" Name="Disabled" Kind="InputPin" />
+                <Pin Id="kAB2cGDoSlrWF5KoZoHFBR" Name="Style" Kind="InputPin" />
+                <Pin Id="vIR1tiVjBN19D9HRnpeCLX" Name="Context" Kind="OutputPin" />
+              </Node>
+              <Node Bounds="60,420,105,19" Id="s5NnGs2Qa1ZIMgk3fp2jxR">
+                <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="ProcessNode" Name="Button" />
+                </p:NodeReference>
+                <Pin Id="CeoGdxuKywuXInUvhztpyK" Name="Context" Kind="InputPin" />
+                <Pin Id="wnTPg6jrwgVELlU9eslctQ" Name="Channel" Kind="InputPin" />
+                <Pin Id="vglZpGaiW4y8y37wo8SUms" Name="Label" Kind="InputPin" DefaultValue="Click me" />
+                <Pin Id="im133OHHxLQsCKEjRvqOUT" Name="Size" Kind="InputPin" />
+                <Pin Id="BY63aVqh0C2qiNpxo4yGPP" Name="Style" Kind="InputPin" />
+                <Pin Id="hHVRhzTJKetejSl7uB6PBG" Name="Context" Kind="OutputPin" />
+                <Pin Id="vYXDq8McGlBC2VTgyIS5ga" Name="Bang" Kind="OutputPin" />
+              </Node>
+              <Node Bounds="60,455,105,19" Id="6aKMSzgdG8QGptk0awh9JN">
+                <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="ProcessNode" Name="Checkbox" />
+                </p:NodeReference>
+                <Pin Id="A1Zlmf3XdxQNPh60TakAe9" Name="Context" Kind="InputPin" />
+                <Pin Id="OW5o1cnHWjtZhMoQMqIC47" Name="Channel" Kind="InputPin" />
+                <Pin Id="c8sQdmVd4G33tuQIlJMFNn" Name="Label" Kind="InputPin" DefaultValue="Sharp text" />
+                <Pin Id="Zjp2j2TjbNVMTYeFKCg01j" Name="Style" Kind="InputPin" />
+                <Pin Id="GCsqe6ijOCxi4t4G8avP0A" Name="Context" Kind="OutputPin" />
+                <Pin Id="3Msbn34XxIFwvezXrzDMet" Name="Bang" Kind="OutputPin" />
+                <Pin Id="w1hmowItNfuqQqRHiURFMl" Name="Value" Kind="OutputPin" />
+              </Node>
+              <Node Bounds="60,490,145,19" Id="R5RR62n6Le8L4NbapMQI2y">
+                <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="ProcessNode" Name="Slider (Float)" />
+                </p:NodeReference>
+                <Pin Id="LOqHLxWEzXwpsRAOuyguU7" Name="Context" Kind="InputPin" />
+                <Pin Id="QV3vSHgnhcb0kd3KLeP9it" Name="Channel" Kind="InputPin" />
+                <Pin Id="9dE5A2IH72tqsqB1eWx0NP" Name="Label" Kind="InputPin" DefaultValue="Value" />
+                <Pin Id="ux2m6mK9PjIDqCmJf64337" Name="Min" Kind="InputPin" DefaultValue="0" />
+                <Pin Id="8AzaTpmnCA3CoUpf5oOEJ1" Name="Max" Kind="InputPin" DefaultValue="1" />
+                <Pin Id="1TmU5ukdu1h3jOiHmj2tFt" Name="Format" Kind="InputPin" />
+                <Pin Id="12VWMdsrkL4W3PD6twa1YX" Name="Flags" Kind="InputPin" />
+                <Pin Id="c9qxebkuYHBxzW7SMk4JAt" Name="Style" Kind="InputPin" />
+                <Pin Id="cfFbcBdZz8sbEpDjkV0oGh" Name="Context" Kind="OutputPin" />
+                <Pin Id="ET6zjVYee0e2HpI35rozYJ" Name="Bang" Kind="OutputPin" />
+                <Pin Id="hxwyB7AusyCMSRMIcQeu4N" Name="Value" Kind="OutputPin" />
+              </Node>
+              <Node Bounds="60,525,105,19" Id="zzsaxEEQEgMR7UFb2PxleQ">
+                <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="ProcessNode" Name="Input (String)" />
+                </p:NodeReference>
+                <Pin Id="JZUlSWElV4G056jcOuGIPn" Name="Context" Kind="InputPin" />
+                <Pin Id="mSKxZktOWa08JIsv4CTXrh" Name="Channel" Kind="InputPin" />
+                <Pin Id="cTujBoBhPOcQqRTguAIZXr" Name="Label" Kind="InputPin" DefaultValue="Name" />
+                <Pin Id="tarHrqyDFw76DGwkota18F" Name="Max Length" Kind="InputPin" />
+                <Pin Id="qtNg8okk9IdJsVDrB8dbln" Name="Flags" Kind="InputPin" />
+                <Pin Id="Z5iPqdrdIPuuuCiHIEDgxb" Name="Style" Kind="InputPin" />
+                <Pin Id="y6zDku4L27WUoQ6ySV8Ymx" Name="Context" Kind="OutputPin" />
+                <Pin Id="Z1nJq2uOpiK4t3b1agnOhE" Name="Bang" Kind="OutputPin" />
+                <Pin Id="hV3RXPdPfuDT8YJvBbuqbW" Name="Value" Kind="OutputPin" />
+              </Node>
+              <Pad Id="GahiYTup1rJI2liNnkSQUS" Bounds="230,560,100,50" ShowValueBox="true" isIOBox="true">
+                <p:TypeAnnotation LastCategoryFullName="Collections" LastDependency="VL.CoreLib.vl">
+                  <Choice Kind="TypeFlag" Name="Spread" />
+                  <p:TypeArguments>
+                    <TypeReference>
+                      <Choice Kind="TypeFlag" Name="String" />
+                    </TypeReference>
+                  </p:TypeArguments>
+                </p:TypeAnnotation>
+                <p:Value>
+                  <Item>Windows</Item>
+                  <Item>macOS</Item>
+                  <Item>Linux</Item>
+                </p:Value>
+              </Pad>
+              <Node Bounds="60,615,125,19" Id="h6WeIfRiBLBhwTmWw1dlkv">
+                <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
+                  <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                  <Choice Kind="ProcessNode" Name="Combo (String)" />
+                </p:NodeReference>
+                <Pin Id="ArNctaHoz3taYpom3q87WT" Name="Context" Kind="InputPin" />
+                <Pin Id="SXH9gqCxDleeruGQs0zCgV" Name="Channel" Kind="InputPin" />
+                <Pin Id="mXObNQF3A9vSAgI5iVrSwf" Name="Label" Kind="InputPin" DefaultValue="System" />
+                <Pin Id="bHzNghUJEmKRzZJiOgi9Ja" Name="Items" Kind="InputPin" />
+                <Pin Id="WeOBfvTRSYiFQQvSyyuOwS" Name="Format" Kind="InputPin" />
+                <Pin Id="2ipv1pWW1ru8ZUtfo3J2ur" Name="Flags" Kind="InputPin" />
+                <Pin Id="WXHnIK5v9Jsy4dNHJ8HVzq" Name="Style" Kind="InputPin" />
+                <Pin Id="ZodbCHhcEgMFXP9MsuqsDn" Name="Context" Kind="OutputPin" />
+                <Pin Id="vAxkIbC8ixkHlBGWjLn2pK" Name="Bang" Kind="OutputPin" />
+                <Pin Id="pDl71PbmnV5vdv9zYYKUVJ" Name="Value" Kind="OutputPin" />
+              </Node>
+              <Node Bounds="60,640,280,95" Id="w6c5V7YnnvxfTq9Bjr8rth">
+                <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
+                  <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
+                  <Choice Kind="ProcessAppFlag" Name="CollapsingHeader" />
+                </p:NodeReference>
+                <ControlPoint Id="GaNLJR3Dpa4ERIqWxuLwM0" Bounds="74,646" Alignment="Top" />
+                <Patch Id="DgkLSQSRsGJuHIw2q1uvDv" ManuallySortedPins="true">
+                  <Patch Id="ZHETzBU7xVX6mJllLU2Gcc" Name="Create" ManuallySortedPins="true" />
+                  <Patch Id="1SKGAvUktGJ2Mj4g2FehBp" Name="Update" ManuallySortedPins="true" />
+                  <Node Bounds="74,665,105,19" Id="7PD3mYEGoccqPt0lTFHbaj">
+                    <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
+                      <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                      <Choice Kind="ProcessAppFlag" Name="Text" />
+                      <CategoryReference Kind="Category" Name="Widgets" NeedsToBeDirectParent="true" />
+                    </p:NodeReference>
+                    <Pin Id="hMpiavL3gKqhWD8B2yQ9oo" Name="Context" Kind="InputPin" />
+                    <Pin Id="2ojjRXEUg9J8VJBDlNP9mY" Name="Text" Kind="InputPin" DefaultValue="Inside a collapsing header" />
+                    <Pin Id="mTE0u2z7n6hEwjX4ntFCVD" Name="Disabled" Kind="InputPin" />
+                    <Pin Id="tsC9lLIbb44dD88TPgjQTJ" Name="Style" Kind="InputPin" />
+                    <Pin Id="0xLc0YO9eegcYwZCTobAZc" Name="Context" Kind="OutputPin" />
+                  </Node>
+                  <Node Bounds="74,700,145,19" Id="B6yKUydzrKWRBNIJ60Tckg">
+                    <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
+                      <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+                      <Choice Kind="ProcessNode" Name="Slider (Float)" />
+                    </p:NodeReference>
+                    <Pin Id="3R36AsidhOESHX5LZmQCjz" Name="Context" Kind="InputPin" />
+                    <Pin Id="kWYPAvLAzevqfm2B5WD1uG" Name="Channel" Kind="InputPin" />
+                    <Pin Id="oFsHPUc39UPcVOPgJ5TZt2" Name="Label" Kind="InputPin" DefaultValue="Speed" />
+                    <Pin Id="oTgv9mi1qRR2oAUbhHSpdt" Name="Min" Kind="InputPin" DefaultValue="0" />
+                    <Pin Id="6OP4FgFIgriYvzPnZ31tjo" Name="Max" Kind="InputPin" DefaultValue="10" />
+                    <Pin Id="evbRdD2YLOUneTbzBf4s7f" Name="Format" Kind="InputPin" />
+                    <Pin Id="AX9q1wTzl8g03PYjFk8xQj" Name="Flags" Kind="InputPin" />
+                    <Pin Id="cNg7oIeQIx2SOmdKE7qwol" Name="Style" Kind="InputPin" />
+                    <Pin Id="oTwR6mgY8W1OaUKhyMWGrx" Name="Context" Kind="OutputPin" />
+                    <Pin Id="e0tso7vPF6lxyZuxXGuiTi" Name="Bang" Kind="OutputPin" />
+                    <Pin Id="p0uNIIoRVD0R1uiOVN8nb8" Name="Value" Kind="OutputPin" />
+                  </Node>
+                </Patch>
+                <Pin Id="E76zg71aHSkeNW2T96o9lC" Name="Context" Kind="InputPin" />
+                <Pin Id="dtd7vBeXZCafXNzfVcJfrj" Name="Label" Kind="InputPin" DefaultValue="More" />
+                <Pin Id="XX2V4YqrdK1YCXpzJlphYl" Name="Visible" Kind="InputPin" />
+                <Pin Id="qsYgcl18IZy0bxdnCaQGty" Name="Collapsed" Kind="InputPin" />
+                <Pin Id="wBtKXNtZ0FtXi6QTp9kypK" Name="Closing" Kind="InputPin" />
+                <Pin Id="uAnhkW5JljiL4FsnjH7RLl" Name="Style" Kind="InputPin" />
+                <Pin Id="0Zgon7WYmaru9O93LiqfW0" Name="Flags" Kind="InputPin" />
+                <Pin Id="iybVHqHB7nmtThfB4oVqpZ" Name="Context" Kind="OutputPin" />
+                <Pin Id="g9x04WX2p5L0HDXzinBN8T" Name="Close Clicked" Kind="OutputPin" />
+                <Pin Id="GqBrIGz3A66Yst8cADwEGg" Name="Content Is Visible" Kind="OutputPin" />
+              </Node>
+              <Link Id="r420mSYSFFyezXhkBgAZEr" Ids="GahiYTup1rJI2liNnkSQUS,bHzNghUJEmKRzZJiOgi9Ja" />
+            </Patch>
+            <Pin Id="BvfdvkCe6lnDK4ACatc12q" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="huoVqsXJlGw4raR9mxOoKj" Name="Docking Enabled" Kind="InputPin" />
+            <Pin Id="mm42nRFeBMQDUFQiFVScAZ" Name="Fonts" Kind="InputPin" />
+            <Pin Id="tm5aViksw777oh4jP2ukmP" Name="Add Fullscreen Window" Kind="InputPin" />
+            <Pin Id="8mUFHviDL59KmYEfHy5tZL" Name="Style" Kind="InputPin" />
+            <Pin Id="95mX4cvfqbobdL43sHbenj" Name="Use Skia Space" Kind="InputPin" />
+            <Pin Id="YC0KeZBk3Q7p2pzlta2pCJ" Name="Output" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="40,790,205,19" Id="uhVGv7pXht9MXPJcFYq7a5">
+            <p:NodeReference LastCategoryFullName="Graphics.Skia" LastDependency="VL.Skia.Renderer.CrossPlatform.dll">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="ProcessAppFlag" Name="Renderer (Cross-Platform)" />
+            </p:NodeReference>
+            <Pin Id="h6WxO8zngpI8TswDottIOb" Name="Node Context" Kind="InputPin" IsHidden="true" />
+            <Pin Id="HVsx5XWSdowJdfjiJvWzLO" Name="Bounds" Kind="InputPin" DefaultValue="700, 100, 560, 640" />
+            <Pin Id="TyBiS6CqC9iD7GY7GsbanE" Name="Input" Kind="InputPin" />
+            <Pin Id="2Bhqy1K1qmIXfZYuuew6vD" Name="Title" Kind="InputPin" />
+            <Pin Id="cxowgqK4yuzoMHp4GR9jfZ" Name="Color" Kind="InputPin" DefaultValue="0.12, 0.12, 0.12, 1" />
+            <Pin Id="LTTN2xQNQxdEcfJPl5va54" Name="Info" Kind="OutputPin" />
+          </Node>
+          <Node Bounds="200,830,55,19" Id="BoN8ajbpNIznCiuIk3hdhL">
+            <p:NodeReference LastCategoryFullName="System.Conversion" LastDependency="VL.CoreLib.vl">
+              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
+              <Choice Kind="OperationCallFlag" Name="ToString" />
+            </p:NodeReference>
+            <Pin Id="JpnBcYw6RRcE4kMtoK3akO" Name="Input" Kind="InputPin" />
+            <Pin Id="vpwcCaff4mfT2jFjq6j0aC" Name="Result" Kind="OutputPin" />
+          </Node>
+          <Pad Id="UDYkrlfB7oiwbryIvPcLP9" Comment="Info" Bounds="202,870,360,90" ShowValueBox="true" isIOBox="true" />
+        </Canvas>
+        <Patch Id="6lEn3bpkaVeToortel2fv9" Name="Create" />
+        <Patch Id="GKkuk81SkZyZ2YReACwTG7" Name="Update" />
+        <ProcessDefinition Id="tZ81DsDuo9VbqRWcvlshVO">
+          <Fragment Id="VJrr7oQHdpo7eaRifrGA1O" Patch="6lEn3bpkaVeToortel2fv9" Enabled="true" />
+          <Fragment Id="LeqBiK8svwi2RR51z1OpEe" Patch="GKkuk81SkZyZ2YReACwTG7" Enabled="true" />
+        </ProcessDefinition>
+        <Link Id="umnAkcTg18pxth7j5YkMAP" Ids="W2DXu07EbSD5A7c8jAGUvy,C4CRcLcOH2iqqvhPHyGYaO" />
+        <Link Id="M87ofNn1mWGf5eifsURohl" Ids="LlGTImvZnj4LVSB6wNZF1k,zLee3t3Knz8n8ExfBkrEy3" />
+        <Link Id="WdjFy7k7xKgsGUkxcAexW5" Ids="HW9swlFAi8sKKl4fKEf73z,mm42nRFeBMQDUFQiFVScAZ" />
+        <Link Id="88gVmJ6e2aNteZKnie1kKc" Ids="YC0KeZBk3Q7p2pzlta2pCJ,TyBiS6CqC9iD7GY7GsbanE" />
+        <Link Id="guuVWjcaz4l95LRPDirhsc" Ids="LTTN2xQNQxdEcfJPl5va54,JpnBcYw6RRcE4kMtoK3akO" />
+        <Link Id="HCjmWnkixyagidZayuVOC4" Ids="vpwcCaff4mfT2jFjq6j0aC,UDYkrlfB7oiwbryIvPcLP9" />
+      </Patch>
+    </Node>
+  </Patch>
+</Document>
