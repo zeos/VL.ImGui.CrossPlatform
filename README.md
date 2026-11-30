@@ -1,4 +1,4 @@
-# <img src="https://raw.githubusercontent.com/zeos/VL.ImGui.CrossPlatform/main/docs/images/icon.png" width="64" align="right" alt="">VL.ImGui.CrossPlatform
+# VL.ImGui.CrossPlatform
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/zeos/VL.ImGui.CrossPlatform/blob/main/LICENSE)
 ![macOS arm64](https://img.shields.io/badge/macOS-arm64-000000)
@@ -8,8 +8,8 @@ vvvv's ImGui (VL.ImGui) ships its native library for Windows only, and on macOS 
 package brings both: the native library for macOS and Linux, and sharp fonts at the display's scale. Patch your ImGui
 UI once, and your exported app shows it on a Mac or a Linux box just as on Windows.
 
-Its companion is [VL.Skia.Renderer.CrossPlatform](https://github.com/zeos/VL.Skia.Renderer.CrossPlatform), the Skia
-renderer that draws ImGui (and any Skia layer) in a window on all three systems. Neither package needs the other.
+It comes with [VL.Skia.Renderer.CrossPlatform](https://github.com/zeos/VL.Skia.Renderer.CrossPlatform), the Skia
+renderer that draws ImGui (and any Skia layer) in a window on all three systems: adding this package brings it along.
 
 ## Features
 
