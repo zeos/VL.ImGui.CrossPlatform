@@ -1,11 +1,16 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Document xmlns:p="property" xmlns:r="reflection" Id="idGtqiRrGqCS03BcXNgWtu" LanguageVersion="2026.8.0-0374-ga13b8c2c14" Version="0.128">
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Document xmlns:p="property" xmlns:r="reflection" Id="idGtqiRrGqCS03BcXNgWtu" LanguageVersion="2026.8.0-0439-gd54c105c77" Version="0.128">
   <NugetDependency Id="cnXPmXhi3ztjRNsnKTyGn8" Location="VL.CoreLib" />
   <NugetDependency Id="3vWfzi2xuBsDLrtf9mo6d6" Location="VL.ImGui.Skia" />
   <NugetDependency Id="O2HGDUjSpjJAAbmkMxCOLY" Location="VL.ImGui.CrossPlatform" Version="1.90.0.1" />
   <NugetDependency Id="jY4JqfXKak0d5G3WyAsU0i" Location="VL.Skia.Renderer.CrossPlatform" Version="0.1.0" />
   <Patch Id="JtTcZz9gKQcmI5DA3UJq3q">
     <Canvas Id="oBdaxkSi2kd8Cp3MKVwSh5" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
+    <!--
+
+    ************************ Application ************************
+
+-->
     <Node Name="Application" Bounds="100,100" Id="dGE1rgpRAuXQrJzJkQSgvv">
       <p:NodeReference>
         <Choice Kind="ContainerDefinition" Name="Process" />
@@ -22,7 +27,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="dHhEgPvxUm0MomgtgzhclE" Bounds="40,70,520,63" ShowValueBox="true" isIOBox="true" Value="FontFile (Cross-Platform) registers Fonts/Inter-Regular.ttf, next to this patch, as the family Inter. The ImGui region asks for Inter in its Fonts pin and gets it on Windows, macOS and Linux, sharp at the display's scale. Exports take the Fonts folder along. Renderer (Cross-Platform), from VL.Skia.Renderer.CrossPlatform, draws the region; the text below shows what it runs on.">
+          <Pad Id="dHhEgPvxUm0MomgtgzhclE" Bounds="40,70,520,63" ShowValueBox="true" isIOBox="true" Value="FontFile (Cross-Platform) loads Fonts/Inter-Regular.ttf, next to this patch, as the family Inter, and its Font Config goes to the ImGui region's Fonts pin: the UI is in Inter on Windows, macOS and Linux, sharp at the display's scale. Exports take the Fonts folder along. Renderer (Cross-Platform), from VL.Skia.Renderer.CrossPlatform, draws the region; the text below shows what it runs on.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -31,7 +36,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="25PIr8DgQvOSQnSrUBCGyZ" Bounds="240,160,320,30" ShowValueBox="true" isIOBox="true" Value="Inter is by the Inter Project Authors, under the SIL Open Font License 1.1 (Fonts/OFL.txt).">
+          <Pad Id="25PIr8DgQvOSQnSrUBCGyZ" Bounds="182,203,328,46" ShowValueBox="true" isIOBox="true" Value="Inter is by the Inter Project Authors, under the SIL Open Font License 1.1 (Fonts/OFL.txt).">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -40,12 +45,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="W2DXu07EbSD5A7c8jAGUvy" Comment="Path" Bounds="62,160,160,15" ShowValueBox="true" isIOBox="true" Value="Fonts\Inter-Regular.ttf">
+          <Pad Id="W2DXu07EbSD5A7c8jAGUvy" Comment="Path" Bounds="111,160,160,15" ShowValueBox="true" isIOBox="true" Value="Fonts\Inter-Regular.ttf">
             <p:TypeAnnotation LastCategoryFullName="IO" LastDependency="CoreLibBasics.vl">
               <Choice Kind="TypeFlag" Name="Path" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="40,200,185,19" Id="rxyiRen5r94IcnBvbsPAgV">
+          <Node Bounds="62,180,165,19" Id="rxyiRen5r94IcnBvbsPAgV">
             <p:NodeReference LastCategoryFullName="ImGui" LastDependency="VL.ImGui.CrossPlatform.dll">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="FontFile (Cross-Platform)" />
@@ -53,9 +58,13 @@
             <Pin Id="tecD7UbxaOarHX1axRkUbO" Name="Node Context" Kind="InputPin" IsHidden="true" />
             <Pin Id="e87nQJBLeDAarTBMbc5ZnM" Name="Family Name" Kind="InputPin" DefaultValue="Inter" />
             <Pin Id="C4CRcLcOH2iqqvhPHyGYaO" Name="Path" Kind="InputPin" />
-            <Pin Id="NPrcQGL8NvflqowLbclegd" Name="Output" Kind="OutputPin" />
+            <Pin Id="Sz7tQ2mVb9XkLp4RwNc8Ha" Name="Size" Kind="InputPin" DefaultValue="0.18" />
+            <Pin Id="Fs3kWq8ZtN2vBm6YcLp9Rd" Name="Font Style" Kind="InputPin" />
+            <Pin Id="Gr5pLm2XcV8nTq4BzKw7Yf" Name="Glyph Range" Kind="InputPin" />
+            <Pin Id="KqOeOSesq5XNqKoubwHpnh" Name="Typeface" Kind="OutputPin" />
+            <Pin Id="Fc9mXr4QzB7tLw2NpVk6Hs" Name="Font Config" Kind="OutputPin" />
           </Node>
-          <Pad Id="0c8SBoX6j9Mm210hVd2qjI" Bounds="240,200,300,30" ShowValueBox="true" isIOBox="true" Value="Family Name: the name FontConfigs use for the file. Output: the same font as a Skia typeface.">
+          <Pad Id="0c8SBoX6j9Mm210hVd2qjI" Bounds="182,251,314,46" ShowValueBox="true" isIOBox="true" Value="Size: the ImGui font size, as FontConfig's. Font Config: for the region's Fonts pin. Typeface: the same font for Skia text.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -64,21 +73,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Node Bounds="40,260,105,19" Id="Y9ePAQphG37avY0iSYIPr0">
-            <p:NodeReference LastCategoryFullName="ImGui.Styling" LastDependency="VL.ImGui.vl">
-              <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
-              <Choice Kind="ProcessAppFlag" Name="FontConfig" />
-            </p:NodeReference>
-            <Pin Id="lV757kH3eEUCFRowCbii2L" Name="Node Context" Kind="InputPin" IsHidden="true" />
-            <Pin Id="qNRLXDh2xokEoJ3Jc9NY7K" Name="Family Name" Kind="InputPin" DefaultValue="Inter" />
-            <Pin Id="aQ8thuxezaXwwbQUrscZXw" Name="Font Style" Kind="InputPin" />
-            <Pin Id="SNcgrD1tch1e6J37teFFwk" Name="Size" Kind="InputPin" DefaultValue="0.18" />
-            <Pin Id="wxEG9Lguhezu1oOUQakuiD" Name="Name" Kind="InputPin" />
-            <Pin Id="wBxNz2ctOfWr15GKVjemNp" Name="Glyph Range" Kind="InputPin" />
-            <Pin Id="mx3hsyfZd9Iz9XYAgovV9u" Name="Custom Glypth Range" Kind="InputPin" />
-            <Pin Id="LlGTImvZnj4LVSB6wNZF1k" Name="Output" Kind="OutputPin" />
-          </Node>
-          <Node Bounds="40,300,65,19" Id="6lA6h9m2R4wD5rEDDAUYmj">
+          <Node Bounds="62,300,65,19" Id="6lA6h9m2R4wD5rEDDAUYmj">
             <p:NodeReference LastCategoryFullName="Collections.Spread" LastDependency="VL.CoreLib.vl">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <CategoryReference Kind="RecordType" Name="Spread" NeedsToBeDirectParent="true" />
@@ -87,14 +82,14 @@
             <Pin Id="zLee3t3Knz8n8ExfBkrEy3" Name="Input" Kind="InputPin" />
             <Pin Id="HW9swlFAi8sKKl4fKEf73z" Name="Result" Kind="OutputPin" />
           </Node>
-          <Node Bounds="40,350,330,400" Id="5X2LnojQVSUI81c0kqqR1k">
+          <Node Bounds="-36,357,397,402" Id="5X2LnojQVSUI81c0kqqR1k">
             <p:NodeReference LastCategoryFullName="Graphics.Skia.Layer" LastDependency="VL.ImGui.Skia.vl">
               <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="ImGui" />
             </p:NodeReference>
             <Patch Id="Mi0Ho71rkzAbgBUuZfVOfk" ManuallySortedPins="true">
               <Patch Id="ufKnLxGhZzYJ4nGc21ZaqK" Name="Create" ManuallySortedPins="true" />
-              <Patch Id="o4lLcNHvMTjjmnPstS0Fax" Name="Update" ManuallySortedPins="true" />
+              <Patch Id="o4lLcNHvMTjjmnPstS0Fax" Name="Update" ParticipatingElements="JyyFffPdZKQOI7B634ERkU,QtuEMU79b8GM4RrT7cDVEm,S2HFOECHu2MN2J33D1UO93,GnOBUeLPgcHMFvBwFD9mpn,Mws6vmrEJOrPzkrh8qzgXg,SZzcrisrKqROjbdgk9bAL7" ManuallySortedPins="true" />
               <Node Bounds="60,380,105,19" Id="W68INixsWW0FsgqL0QbgR8">
                 <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
                   <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -165,7 +160,7 @@
                 <Pin Id="Z1nJq2uOpiK4t3b1agnOhE" Name="Bang" Kind="OutputPin" />
                 <Pin Id="hV3RXPdPfuDT8YJvBbuqbW" Name="Value" Kind="OutputPin" />
               </Node>
-              <Pad Id="GahiYTup1rJI2liNnkSQUS" Bounds="230,560,100,50" ShowValueBox="true" isIOBox="true">
+              <Pad Id="GahiYTup1rJI2liNnkSQUS" Bounds="230,560,100,65" ShowValueBox="true" isIOBox="true">
                 <p:TypeAnnotation LastCategoryFullName="Collections" LastDependency="VL.CoreLib.vl">
                   <Choice Kind="TypeFlag" Name="Spread" />
                   <p:TypeArguments>
@@ -180,7 +175,7 @@
                   <Item>Linux</Item>
                 </p:Value>
               </Pad>
-              <Node Bounds="60,615,125,19" Id="h6WeIfRiBLBhwTmWw1dlkv">
+              <Node Bounds="60,580,125,19" Id="h6WeIfRiBLBhwTmWw1dlkv">
                 <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
                   <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
                   <Choice Kind="ProcessNode" Name="Combo (String)" />
@@ -195,8 +190,9 @@
                 <Pin Id="ZodbCHhcEgMFXP9MsuqsDn" Name="Context" Kind="OutputPin" />
                 <Pin Id="vAxkIbC8ixkHlBGWjLn2pK" Name="Bang" Kind="OutputPin" />
                 <Pin Id="pDl71PbmnV5vdv9zYYKUVJ" Name="Value" Kind="OutputPin" />
+                <Pin Id="OZLiUmOhYcFPVNnKmU6vKv" Name="Content Is Visible" Kind="OutputPin" />
               </Node>
-              <Node Bounds="60,640,280,95" Id="w6c5V7YnnvxfTq9Bjr8rth">
+              <Node Bounds="60,640,280,99" Id="w6c5V7YnnvxfTq9Bjr8rth">
                 <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
                   <Choice Kind="StatefulRegion" Name="Region (Stateful)" Fixed="true" />
                   <Choice Kind="ProcessAppFlag" Name="CollapsingHeader" />
@@ -204,7 +200,7 @@
                 <ControlPoint Id="GaNLJR3Dpa4ERIqWxuLwM0" Bounds="74,646" Alignment="Top" />
                 <Patch Id="DgkLSQSRsGJuHIw2q1uvDv" ManuallySortedPins="true">
                   <Patch Id="ZHETzBU7xVX6mJllLU2Gcc" Name="Create" ManuallySortedPins="true" />
-                  <Patch Id="1SKGAvUktGJ2Mj4g2FehBp" Name="Update" ManuallySortedPins="true" />
+                  <Patch Id="1SKGAvUktGJ2Mj4g2FehBp" Name="Update" ParticipatingElements="FUm2SpGORTfNx6DZAyhco3" ManuallySortedPins="true" />
                   <Node Bounds="74,665,105,19" Id="7PD3mYEGoccqPt0lTFHbaj">
                     <p:NodeReference LastCategoryFullName="ImGui.Widgets" LastDependency="VL.ImGui.vl">
                       <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
@@ -234,7 +230,9 @@
                     <Pin Id="e0tso7vPF6lxyZuxXGuiTi" Name="Bang" Kind="OutputPin" />
                     <Pin Id="p0uNIIoRVD0R1uiOVN8nb8" Name="Value" Kind="OutputPin" />
                   </Node>
+                  <Patch Id="RuvHaFy3gc1QbSo00rwp80" Name="Dispose" />
                 </Patch>
+                <Pin Id="MWuhioT4aOOPXFRcRPcIzt" Name="Node Context" Kind="InputPin" IsHidden="true" />
                 <Pin Id="E76zg71aHSkeNW2T96o9lC" Name="Context" Kind="InputPin" />
                 <Pin Id="dtd7vBeXZCafXNzfVcJfrj" Name="Label" Kind="InputPin" DefaultValue="More" />
                 <Pin Id="XX2V4YqrdK1YCXpzJlphYl" Name="Visible" Kind="InputPin" />
@@ -245,8 +243,10 @@
                 <Pin Id="iybVHqHB7nmtThfB4oVqpZ" Name="Context" Kind="OutputPin" />
                 <Pin Id="g9x04WX2p5L0HDXzinBN8T" Name="Close Clicked" Kind="OutputPin" />
                 <Pin Id="GqBrIGz3A66Yst8cADwEGg" Name="Content Is Visible" Kind="OutputPin" />
+                <Pin Id="D2RuA0cQuwsQNtp0CygWrt" Name="Lifespan" Kind="InputPin" />
               </Node>
               <Link Id="r420mSYSFFyezXhkBgAZEr" Ids="GahiYTup1rJI2liNnkSQUS,bHzNghUJEmKRzZJiOgi9Ja" />
+              <Patch Id="QBJag1PRIJqMyrgIQVx35w" Name="Dispose" />
             </Patch>
             <Pin Id="BvfdvkCe6lnDK4ACatc12q" Name="Node Context" Kind="InputPin" IsHidden="true" />
             <Pin Id="huoVqsXJlGw4raR9mxOoKj" Name="Docking Enabled" Kind="InputPin" />
@@ -262,11 +262,31 @@
               <Choice Kind="ProcessAppFlag" Name="Renderer (Cross-Platform)" />
             </p:NodeReference>
             <Pin Id="h6WxO8zngpI8TswDottIOb" Name="Node Context" Kind="InputPin" IsHidden="true" />
-            <Pin Id="HVsx5XWSdowJdfjiJvWzLO" Name="Bounds" Kind="InputPin" DefaultValue="700, 100, 560, 640" />
+            <Pin Id="HVsx5XWSdowJdfjiJvWzLO" Name="Bounds" Kind="InputPin" DefaultValue="839.5, 93, 560, 640" />
+            <Pin Id="MEkGzTeVfVbLysBKk6BIMV" Name="Save Bounds" Kind="InputPin" IsHidden="true" />
+            <Pin Id="HRF6JhXD9okL6SUW9pFqSK" Name="Bound to Document" Kind="InputPin" IsHidden="true" />
+            <Pin Id="TwoVvbRyWCMMUO7iiuAp01" Name="Dialog If Document Changed" Kind="InputPin" IsHidden="true" />
+            <Pin Id="A2oVHhHn852QNndJX747Dl" Name="Always On Top" Kind="InputPin" IsHidden="true" />
             <Pin Id="TyBiS6CqC9iD7GY7GsbanE" Name="Input" Kind="InputPin" />
             <Pin Id="2Bhqy1K1qmIXfZYuuew6vD" Name="Title" Kind="InputPin" />
             <Pin Id="cxowgqK4yuzoMHp4GR9jfZ" Name="Color" Kind="InputPin" DefaultValue="0.12, 0.12, 0.12, 1" />
+            <Pin Id="Mos6a5k63bYNrF8Dh798xg" Name="Is Open" Kind="OutputPin" />
+            <Pin Id="MLh0WSq3tOBPt3w06XUlbY" Name="Render Time" Kind="OutputPin" />
+            <Pin Id="SDbknAbrewXO6vovqrhydH" Name="Window" Kind="OutputPin" />
+            <Pin Id="AUakzDqPjFFOZdtuBWnC4z" Name="Mouse" Kind="OutputPin" />
+            <Pin Id="EKeGVe2MwITPMM41rsmYEr" Name="Keyboard" Kind="OutputPin" />
             <Pin Id="LTTN2xQNQxdEcfJPl5va54" Name="Info" Kind="OutputPin" />
+            <Pin Id="GOB3dzmUeG9P1NZ7WJcPiK" Name="Clear" Kind="InputPin" />
+            <Pin Id="T3CCYQzThdrQOCkwr3ppuU" Name="Space" Kind="InputPin" />
+            <Pin Id="E9Rbdd5Gm6kLxG3iAOopTv" Name="Show Cursor" Kind="InputPin" />
+            <Pin Id="PBlBvM6JefvPl5h4rrqwRh" Name="V Sync" Kind="InputPin" />
+            <Pin Id="PJ0I9iTV5syLTZOnttV2wC" Name="Commands" Kind="InputPin" IsHidden="true" />
+            <Pin Id="DcBZNSRn6MjOdnKOQJJWDP" Name="Enable Keyboard Shortcuts" Kind="InputPin" />
+            <Pin Id="Fu7HggBhQSfPgE7L8hD3W1" Name="Enabled" Kind="InputPin" />
+            <Pin Id="JkuJl29ZCuQPd5j4eEFVJt" Name="Background FPS" Kind="InputPin" IsHidden="true" />
+            <Pin Id="Ugilt3WGLlTMJbTRM58UYP" Name="Log To Console" Kind="InputPin" IsHidden="true" />
+            <Pin Id="ClnrfHo3dfwOm4zcSVSSgf" Name="Bounds Notifications" Kind="OutputPin" IsHidden="true" />
+            <Pin Id="Ru3ThNRfgGiMiLnB9lszbX" Name="Client Bounds" Kind="OutputPin" />
           </Node>
           <Node Bounds="200,830,55,19" Id="BoN8ajbpNIznCiuIk3hdhL">
             <p:NodeReference LastCategoryFullName="System.Conversion" LastDependency="VL.CoreLib.vl">
@@ -285,11 +305,18 @@
           <Fragment Id="LeqBiK8svwi2RR51z1OpEe" Patch="GKkuk81SkZyZ2YReACwTG7" Enabled="true" />
         </ProcessDefinition>
         <Link Id="umnAkcTg18pxth7j5YkMAP" Ids="W2DXu07EbSD5A7c8jAGUvy,C4CRcLcOH2iqqvhPHyGYaO" />
-        <Link Id="M87ofNn1mWGf5eifsURohl" Ids="LlGTImvZnj4LVSB6wNZF1k,zLee3t3Knz8n8ExfBkrEy3" />
+        <Link Id="M87ofNn1mWGf5eifsURohl" Ids="Fc9mXr4QzB7tLw2NpVk6Hs,zLee3t3Knz8n8ExfBkrEy3" />
         <Link Id="WdjFy7k7xKgsGUkxcAexW5" Ids="HW9swlFAi8sKKl4fKEf73z,mm42nRFeBMQDUFQiFVScAZ" />
         <Link Id="88gVmJ6e2aNteZKnie1kKc" Ids="YC0KeZBk3Q7p2pzlta2pCJ,TyBiS6CqC9iD7GY7GsbanE" />
         <Link Id="guuVWjcaz4l95LRPDirhsc" Ids="LTTN2xQNQxdEcfJPl5va54,JpnBcYw6RRcE4kMtoK3akO" />
         <Link Id="HCjmWnkixyagidZayuVOC4" Ids="vpwcCaff4mfT2jFjq6j0aC,UDYkrlfB7oiwbryIvPcLP9" />
+        <Link Id="JyyFffPdZKQOI7B634ERkU" Ids="vIR1tiVjBN19D9HRnpeCLX,CeoGdxuKywuXInUvhztpyK" />
+        <Link Id="QtuEMU79b8GM4RrT7cDVEm" Ids="hHVRhzTJKetejSl7uB6PBG,A1Zlmf3XdxQNPh60TakAe9" />
+        <Link Id="S2HFOECHu2MN2J33D1UO93" Ids="GCsqe6ijOCxi4t4G8avP0A,LOqHLxWEzXwpsRAOuyguU7" />
+        <Link Id="GnOBUeLPgcHMFvBwFD9mpn" Ids="cfFbcBdZz8sbEpDjkV0oGh,JZUlSWElV4G056jcOuGIPn" />
+        <Link Id="Mws6vmrEJOrPzkrh8qzgXg" Ids="y6zDku4L27WUoQ6ySV8Ymx,ArNctaHoz3taYpom3q87WT" />
+        <Link Id="SZzcrisrKqROjbdgk9bAL7" Ids="ZodbCHhcEgMFXP9MsuqsDn,E76zg71aHSkeNW2T96o9lC" />
+        <Link Id="FUm2SpGORTfNx6DZAyhco3" Ids="0xLc0YO9eegcYwZCTobAZc,3R36AsidhOESHX5LZmQCjz" />
       </Patch>
     </Node>
   </Patch>

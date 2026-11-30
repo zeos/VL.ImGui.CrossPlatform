@@ -24,10 +24,11 @@ renderer that draws ImGui (and any Skia layer) in a window on all three systems.
 
 Both are in **ImGui**.
 
-**FontFile (Cross-Platform)** makes a font file available under a family name.
-Pins: Family Name, Path; output: the font as a Skia typeface (for Skia text).
-Every FontConfig with that Family Name, in any ImGui region, then uses the file, on Windows, macOS and Linux. A
-relative Path is relative to the patch in the editor and to the app's folder in an export.
+**FontFile (Cross-Platform)** loads a font file for ImGui and Skia.
+Pins: Family Name, Path, Size, Font Style, Glyph Range; outputs: Font Config, for the ImGui region's Fonts pin, and
+Typeface, the same font for Skia text. FontConfigs with that Family Name, in any ImGui region, use the file too, on
+Windows, macOS and Linux. A relative Path is relative to the patch in the editor and to the app's folder in an
+export.
 
 **FontSwap** passes an ImGui region's Layer through and gives the region its fonts on macOS and Linux (and the
 FontFile fonts on every system).
@@ -53,8 +54,10 @@ Add it to a patch that uses VL.ImGui; nothing else to set up.
   counterparts: Segoe UI to Helvetica Neue (macOS) or DejaVu Sans (Linux), Consolas to Menlo or DejaVu Sans Mono, and
   Arial, Times New Roman and Courier New to the matching or metric-compatible fonts. Without a FontConfig the region
   gets the system's UI font.
-- **From a file:** put the file in a `Fonts` folder next to the patch and point FontFile (Cross-Platform) at it
-  (Path `Fonts/MyFont.ttf`). The same font then shows on every system.
+- **From a file:** put the file in a `Fonts` folder next to the patch, point FontFile (Cross-Platform) at it (Path
+  `Fonts/MyFont.ttf`) and connect its Font Config to the region's Fonts pin (through FromValue, or Cons with other
+  fonts). The same font then shows on every system. Use Font Config rather than a FontConfig node: FontConfig's Family
+  Name lists only the fonts installed on the system and marks the file's family as not valid.
 - **In exports:** the files in `Fonts` (.ttf, .otf, .ttc, and .txt/.md license files) are copied into a `Fonts` folder
   next to the exported app. Turn that off with
   `<PropertyGroup><VLImGuiCrossPlatformCopyFonts>false</VLImGuiCrossPlatformCopyFonts></PropertyGroup>` in a

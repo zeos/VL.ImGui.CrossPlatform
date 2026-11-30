@@ -25,9 +25,11 @@ public sealed class FontSwap
 }
 
 /// <summary>
-/// A font file for ImGui and Skia on every system: ImGui regions behind FontSwap (or a library that calls
-/// ImGuiFontSwap.Check for them) use it for FontConfigs of its Family Name, and Typeface is the same font for Skia text. Use
-/// it for fonts that come with the patch; system fonts by name need no file.
+/// A font file for ImGui and Skia on every system. Font Config goes to the ImGui region's Fonts pin (as FontConfig's
+/// output would, without FontConfig's list of installed fonts, which does not know the file's family); FontConfigs of
+/// the same Family Name use the file too. ImGui regions behind FontSwap (or a renderer that calls ImGuiFontSwap.Check)
+/// get it. Typeface is the same font for Skia text. Use it for fonts that come with the patch; system fonts by name
+/// need no file.
 /// </summary>
 [ProcessNode(Name = "FontFile (Cross-Platform)")]
 public sealed class FontFile : IDisposable
@@ -36,20 +38,32 @@ public sealed class FontFile : IDisposable
     string _family = "", _path = "", _registered = "";
     SKTypeface? _typeface;
     bool _warned;
+    VL.ImGui.FontConfig? _config;
 
     public FontFile(NodeContext nodeContext)
     {
         _logger = nodeContext.AppHost.LoggerFactory.CreateLogger<FontFile>();
     }
 
-    /// <param name="familyName">The family name FontConfigs use for it.</param>
-    /// <param name="path">The font file (.ttf, .otf, .ttc). A relative path in a Path IOBox is relative to the patch in
-    /// the editor and to the app's folder in an export: put the file there.</param>
-    /// <returns>The font as a Skia typeface, or null when the file cannot be read.</returns>
-    public SKTypeface? Update(string familyName = "", VL.Lib.IO.Path? path = null)
+    /// <param name="typeface">The font as a Skia typeface, or null when the file cannot be read.</param>
+    /// <param name="fontConfig">The ImGui font of this file at Size, for the ImGui region's Fonts pin.</param>
+    /// <param name="familyName">The family name of the font (FontConfigs of this name use the file too).</param>
+    /// <param name="path">The font file (.ttf, .otf, .ttc). A relative path is relative to the patch in the editor and to
+    /// the app's folder in an export: put the file in a Fonts folder next to the patch, exports take it along.</param>
+    /// <param name="size">The ImGui font size, as FontConfig's.</param>
+    /// <param name="fontStyle">The style asked for; a file has one style, so this matters for the name lookup only.</param>
+    /// <param name="glyphRange">The characters the ImGui font has, as FontConfig's.</param>
+    public void Update(out SKTypeface? typeface, out VL.ImGui.FontConfig? fontConfig, string familyName = "",
+        VL.Lib.IO.Path? path = null, float size = 0.16f, VL.Lib.Text.FontStyle fontStyle = VL.Lib.Text.FontStyle.Regular,
+        VL.ImGui.GlyphRange glyphRange = VL.ImGui.GlyphRange.Default)
     {
         familyName ??= "";
-        return Update(familyName, path?.ToString() ?? "");
+        typeface = Update(familyName, path?.ToString() ?? "");
+        // Created in code: the FontList value for the file's family needs no entry in the list of installed fonts
+        if (_config is null || _config.FamilyName.Value != familyName || _config.Size != size || _config.FontStyle != fontStyle
+            || _config.GlyphRange != glyphRange)
+            _config = new VL.ImGui.FontConfig(new VL.Lib.Text.FontList(familyName), fontStyle, size, GlyphRange: glyphRange);
+        fontConfig = familyName.Length > 0 ? _config : null;
     }
 
     internal SKTypeface? Update(string familyName, string path)
