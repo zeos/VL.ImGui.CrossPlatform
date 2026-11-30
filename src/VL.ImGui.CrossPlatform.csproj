@@ -16,16 +16,18 @@
     <!-- vvvv loads the .vl document at the repository root, which forwards lib/net10.0/VL.ImGui.CrossPlatform.dll -->
     <OutputPath>..\lib\</OutputPath>
 
-    <!-- The package version is the ImGui.NET version these natives match (native/VERSION), with PackagePrerelease while
-         the package is a preview (empty for a release) -->
+    <!-- The package version: the Dear ImGui version these natives match (native/VERSION, three parts) and our own
+         revision as the fourth part (1.90.0.1, 1.90.0.2, ...), with PackagePrerelease while it is a preview. The guard
+         compares VL.ImGui's ImGui.NET with IMGUI_NET_VERSION in native/VERSION, not with this version. -->
+    <PackageRevision>2</PackageRevision>
     <PackagePrerelease></PackagePrerelease>
     <_NativeVersionFile>$([System.IO.File]::ReadAllText('$(RepoRoot)native\VERSION'))</_NativeVersionFile>
     <ImGuiNetVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_NET_VERSION=[0-9.]+').Value.Replace('IMGUI_NET_VERSION=', ''))</ImGuiNetVersion>
     <ImGuiVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_VERSION=[0-9.]+').Value.Replace('IMGUI_VERSION=', ''))</ImGuiVersion>
 
     <PackageId>VL.ImGui.CrossPlatform</PackageId>
-    <Version>$(ImGuiNetVersion)</Version>
-    <Version Condition="'$(PackagePrerelease)' != ''">$(ImGuiNetVersion)-$(PackagePrerelease)</Version>
+    <Version>$(ImGuiVersion).$(PackageRevision)</Version>
+    <Version Condition="'$(PackagePrerelease)' != ''">$(ImGuiVersion).$(PackageRevision)-$(PackagePrerelease)</Version>
     <Authors>zeos</Authors>
     <Description>vvvv's VL.ImGui on macOS arm64 and Linux x64/arm64: native cimgui (Dear ImGui $(ImGuiVersion), docking branch, with vvvv's thread-local context fork, built unchanged from vvvv/ImGui.NET-nativebuild 95abfbc), and vector fonts for the ImGui region where VL.ImGui finds no font by name (FontSwap, Font File (Cross-Platform)). Windows natives come with VL.ImGui itself. Add it next to VL.ImGui; exports for macOS and Linux pick the library up. When VL.ImGui ships its own libcimgui for a platform, this package steps aside, and it warns when VL.ImGui's ImGui.NET version differs from the one it was built for.</Description>
     <PackageTags>VL vvvv imgui</PackageTags>

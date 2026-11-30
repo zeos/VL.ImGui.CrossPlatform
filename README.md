@@ -88,8 +88,8 @@ The package checks two things when you build or export:
   that VL.ImGui.CrossPlatform is no longer needed there.
 - If the ImGui.NET that VL.ImGui ships has another version than the one these libraries were built for, the build
   warns (`VLIMGUICP001`): ImGui will likely crash on macOS and Linux. Use the VL.ImGui.CrossPlatform version that
-  matches your vvvv (the package version is the ImGui.NET version). Set `VLImGuiCrossPlatformCheck` to `false` to turn
-  the warning off.
+  matches your vvvv: 1.90.0.x matches Dear ImGui 1.90.0 and ImGui.NET 1.90.0.1, as in vvvv gamma 8.0 (the fourth part
+  counts this package's releases). Set `VLImGuiCrossPlatformCheck` to `false` to turn the warning off.
 
 ## Platforms
 

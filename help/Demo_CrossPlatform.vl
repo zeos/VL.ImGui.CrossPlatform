@@ -2,7 +2,7 @@
 <Document xmlns:p="property" xmlns:r="reflection" Id="idGtqiRrGqCS03BcXNgWtu" LanguageVersion="2026.8.0-0439-gd54c105c77" Version="0.128">
   <NugetDependency Id="cnXPmXhi3ztjRNsnKTyGn8" Location="VL.CoreLib" />
   <NugetDependency Id="3vWfzi2xuBsDLrtf9mo6d6" Location="VL.ImGui.Skia" />
-  <NugetDependency Id="O2HGDUjSpjJAAbmkMxCOLY" Location="VL.ImGui.CrossPlatform" Version="1.90.0.1" />
+  <NugetDependency Id="O2HGDUjSpjJAAbmkMxCOLY" Location="VL.ImGui.CrossPlatform" Version="1.90.0.2" />
   <NugetDependency Id="jY4JqfXKak0d5G3WyAsU0i" Location="VL.Skia.Renderer.CrossPlatform" Version="0.1.0" />
   <Patch Id="JtTcZz9gKQcmI5DA3UJq3q">
     <Canvas Id="oBdaxkSi2kd8Cp3MKVwSh5" DefaultCategory="Main" BordersChecked="false" CanvasType="FullCategory" />
