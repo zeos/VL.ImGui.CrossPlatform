@@ -70,7 +70,14 @@ fonts again only when they change. `VL_IMGUI_CROSSPLATFORM_LOG=1` prints each re
 ## Exporting
 
 Pick the target system in the export dialog: `osx-arm64`, `linux-x64` or `linux-arm64` (for macOS and Linux export a
-**Console application**). The native library goes next to the app.
+**Console application**). The native library goes next to the app, and the `Fonts` folder next to the patch goes along.
+
+- **macOS:** VL.Skia.Renderer.CrossPlatform, which comes with this package, adds what a Mac export needs to start: run
+  `bash setup.sh` once in the app's folder (it clears the quarantine and sets the executable bits, also for a folder
+  copied from Windows), then double-click `Start AppName.command`. The app is not signed yet, so macOS may still ask
+  the first time: right-click it, Open, Open. By hand: `xattr -dr com.apple.quarantine . && chmod +x AppName`, then
+  `./AppName`.
+- **Linux:** copy the folder over, `chmod +x AppName`, start it.
 
 The package checks two things when you build or export:
 
@@ -85,9 +92,9 @@ The package checks two things when you build or export:
 
 | Platform | Status | Notes |
 |---|---|---|
-| Windows x64 | ✅ | VL.ImGui's own library; FontFile and FontSwap work |
-| macOS arm64 | ✅ | macOS 12 or newer, Apple Silicon |
-| Linux x64 | ✅ | glibc 2.28 or newer (Debian 10, Ubuntu 20.04 and later), no libstdc++ needed; tested under WSL2 |
+| Windows x64 | ✅ | VL.ImGui's own library; FontFile and FontSwap work. Demo tested as a Windows export |
+| macOS arm64 | ✅ | macOS 12 or newer, Apple Silicon. Demo tested on an Apple M1 (macOS 26): Inter at 36 px, scale 2 |
+| Linux x64 | ✅ | glibc 2.28 or newer (Debian 10, Ubuntu 20.04 and later), no libstdc++ needed. Demo tested on Ubuntu 24.04 (Wayland, scale 2) |
 | Linux arm64 | untested | Same build as x64 |
 
 The libraries are Dear ImGui 1.90.0 (docking branch) with cimgui, built unchanged from vvvv/ImGui.NET-nativebuild
