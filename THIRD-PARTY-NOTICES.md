@@ -114,3 +114,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Inter (help/Fonts: Inter-Regular.ttf, the help patch's example font)
+
+Inter 4.1, the static Inter-Regular.ttf from the release's extras/ttf (https://github.com/rsms/inter/releases/tag/v4.1).
+Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter). Licensed under the SIL Open Font License,
+Version 1.1; the full license is next to the font in help/Fonts/OFL.txt and at https://openfontlicense.org. It is an
+example in the help only: the package's nodes do not use it unless a patch points FontFile (Cross-Platform) at it.

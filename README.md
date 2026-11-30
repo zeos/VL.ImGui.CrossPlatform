@@ -1,52 +1,104 @@
-# VL.ImGui.CrossPlatform
+# <img src="https://raw.githubusercontent.com/zeos/VL.ImGui.CrossPlatform/main/docs/images/icon.png" width="64" align="right" alt="">VL.ImGui.CrossPlatform
 
-Native cimgui for vvvv gamma's VL.ImGui on macOS and Linux.
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/zeos/VL.ImGui.CrossPlatform/blob/main/LICENSE)
+![macOS arm64](https://img.shields.io/badge/macOS-arm64-000000)
+![Linux x64 | arm64](https://img.shields.io/badge/Linux-x64%20%7C%20arm64-FCC624)
 
-VL.ImGui ships its native library (`cimgui.dll`) for Windows only. It uses vvvv's fork of Dear ImGui with a
-thread-local context, so the macOS and Linux libraries of upstream ImGui.NET don't work with it. This package has
-that fork built for:
+vvvv's ImGui (VL.ImGui) ships its native library for Windows only, and on macOS and Linux it finds no fonts. This
+package brings both: the native library for macOS and Linux, and sharp fonts at the display's scale. Patch your ImGui
+UI once, and your exported app shows it on a Mac or a Linux box just as on Windows.
 
-| Runtime | System |
-|---|---|
-| `osx-arm64` | macOS 12 or newer on Apple Silicon |
-| `linux-x64` | glibc 2.27 or newer (Ubuntu 20.04, Debian 10 and later), no libstdc++ needed |
-| `linux-arm64` | glibc 2.27 or newer, no libstdc++ needed |
+Its companion is [VL.Skia.Renderer.CrossPlatform](https://github.com/zeos/VL.Skia.Renderer.CrossPlatform), the Skia
+renderer that draws ImGui (and any Skia layer) in a window on all three systems. Neither package needs the other.
 
-The libraries are Dear ImGui 1.90.0 (docking branch) with cimgui, built from vvvv/ImGui.NET-nativebuild 95abfbc,
-the sources VL.ImGui 2026.8.0-0374 uses.
+## Features
 
-## Use
+- vvvv's ImGui on macOS (Apple Silicon) and Linux (x64, arm64), in exported apps.
+- Sharp fonts on macOS and Linux: the fonts your ImGui region asks for come from the system's fonts, built at the
+  display's scale (Retina, Wayland scaling), instead of ImGui's tiny bitmap font.
+- Fonts that come with the patch, on every system: **FontFile (Cross-Platform)**.
+- Exports take the font files of a `Fonts` folder next to the patch along.
+- Windows is not affected: VL.ImGui brings its own native library there, and fonts by name work as before.
 
-Add `VL.ImGui.CrossPlatform` as a dependency of your patch next to VL.ImGui. Exports for macOS and Linux pick the
-library up and put it next to the app; nothing else to set up. Windows is not affected.
+## Nodes
 
-The package checks two things when a project that references it builds or exports:
+Both are in **ImGui**.
 
-- If VL.ImGui itself ships libcimgui for the platform, this package's copy is left out, and the build says that
-  VL.ImGui.CrossPlatform is no longer needed. You can then remove it.
-- If the ImGui.NET that VL.ImGui ships has another version than the one these libraries were built for, the build
-  warns (`VLIMGUICP001`): ImGui will likely crash on macOS and Linux. Use the VL.ImGui.CrossPlatform version that
-  matches your vvvv. Set the MSBuild property `VLImGuiCrossPlatformCheck` to `false` to turn the warning off.
+**FontFile (Cross-Platform)** makes a font file available under a family name.
+Pins: Family Name, Path; output: the font as a Skia typeface (for Skia text).
+Every FontConfig with that Family Name, in any ImGui region, then uses the file, on Windows, macOS and Linux. A
+relative Path is relative to the patch in the editor and to the app's folder in an export.
+
+**FontSwap** passes an ImGui region's Layer through and gives the region its fonts on macOS and Linux (and the
+FontFile fonts on every system).
+You only need it when the layer is drawn by a renderer that doesn't do this by itself, for example vvvv's own Skia
+Renderer on Windows with a FontFile font. Renderer (Cross-Platform) and Renderer (OffScreen Cross-Platform) of
+VL.Skia.Renderer.CrossPlatform, and VL.WebRenderer.CrossPlatform, do it by themselves: a patch drawn by them needs no
+FontSwap.
+
+The help patch `Demo_CrossPlatform` shows an ImGui UI in the Inter font from its `Fonts` folder, drawn by Renderer
+(Cross-Platform).
+
+## Install
+
+You need vvvv gamma 8.0 or later. Open the Package Manager (Ctrl+F3), switch to **Browse Packs**, search for
+VL.ImGui.CrossPlatform and click **Add**. For the help patch also add VL.Skia.Renderer.CrossPlatform. The help patch is
+in the Help Browser (F1).
+
+Add it to a patch that uses VL.ImGui; nothing else to set up.
 
 ## Fonts
 
-VL.ImGui finds the region's fonts by family name through DirectWrite, which exists on Windows only. On macOS and Linux
-it falls back to ImGui's built-in 13 px bitmap font, not scaled with the display. Two nodes in the ImGui category fix
-that without changing VL.ImGui:
+- **By name:** a FontConfig's Family Name is looked up in the system's fonts. Windows names map to their usual
+  counterparts: Segoe UI to Helvetica Neue (macOS) or DejaVu Sans (Linux), Consolas to Menlo or DejaVu Sans Mono, and
+  Arial, Times New Roman and Courier New to the matching or metric-compatible fonts. Without a FontConfig the region
+  gets the system's UI font.
+- **From a file:** put the file in a `Fonts` folder next to the patch and point FontFile (Cross-Platform) at it
+  (Path `Fonts/MyFont.ttf`). The same font then shows on every system.
+- **In exports:** the files in `Fonts` (.ttf, .otf, .ttc, and .txt/.md license files) are copied into a `Fonts` folder
+  next to the exported app. Turn that off with
+  `<PropertyGroup><VLImGuiCrossPlatformCopyFonts>false</VLImGuiCrossPlatformCopyFonts></PropertyGroup>` in a
+  `<PatchName>.props` next to the patch, or name another folder with `VLImGuiCrossPlatformFontsDir`.
 
-- **FontSwap**: put it after the ImGui region's Layer output (or a Group with it). The region's Fonts pin then works on
-  every system: each FontConfig's family is looked up in the system's fonts (Windows names map to their usual
-  counterparts, e.g. Segoe UI to Helvetica Neue or DejaVu Sans, Consolas to Menlo or DejaVu Sans Mono) and built at its
-  size times the region's DIP factor, so text is sharp on Retina. Without a FontConfig the region gets the system's UI
-  font. On Windows it does nothing.
-- **FontFile (Cross-Platform)**: a font file that comes with the patch, under a Family Name. FontConfigs of that name
-  use it on every system (also on Windows), and its Typeface output is the same font for Skia text.
+> [!WARNING]
+> Many font licenses (most desktop fonts) do not allow embedding the font in an app or passing it on. Ship only fonts
+> whose license permits that (for example the SIL Open Font License) and keep the license text beside the font file.
 
-The font swap acts only where VL.ImGui fell back to its bitmap font, or where a family is registered by FontFile, and
-builds the region's font atlas only when its fonts change.
+The font swap acts only where VL.ImGui fell back to its bitmap font, or for FontFile families, and builds a region's
+fonts again only when they change. `VL_IMGUI_CROSSPLATFORM_LOG=1` prints each rebuild (which font, from which file).
 
-Libraries that render ImGui regions themselves call `ImGuiFontSwap.Check(ILayer)` once per frame instead of the node.
-VL.Skia.Renderer.CrossPlatform's renderers do that for their layer, so a patch drawn by them needs no FontSwap node.
+## Exporting
+
+Pick the target system in the export dialog: `osx-arm64`, `linux-x64` or `linux-arm64` (for macOS and Linux export a
+**Console application**). The native library goes next to the app.
+
+The package checks two things when you build or export:
+
+- If VL.ImGui itself ships the native library for the platform, this package's copy is left out, and the build says
+  that VL.ImGui.CrossPlatform is no longer needed there.
+- If the ImGui.NET that VL.ImGui ships has another version than the one these libraries were built for, the build
+  warns (`VLIMGUICP001`): ImGui will likely crash on macOS and Linux. Use the VL.ImGui.CrossPlatform version that
+  matches your vvvv (the package version is the ImGui.NET version). Set `VLImGuiCrossPlatformCheck` to `false` to turn
+  the warning off.
+
+## Platforms
+
+| Platform | Status | Notes |
+|---|---|---|
+| Windows x64 | ✅ | VL.ImGui's own library; FontFile and FontSwap work |
+| macOS arm64 | ✅ | macOS 12 or newer, Apple Silicon |
+| Linux x64 | ✅ | glibc 2.28 or newer (Debian 10, Ubuntu 20.04 and later), no libstdc++ needed; tested under WSL2 |
+| Linux arm64 | untested | Same build as x64 |
+
+The libraries are Dear ImGui 1.90.0 (docking branch) with cimgui, built unchanged from vvvv/ImGui.NET-nativebuild
+95abfbc, the sources VL.ImGui of vvvv gamma 8.0 uses (ImGui.NET 1.90.0.1).
+
+## Limitations
+
+- One ImGui scale per app: VL.ImGui scales by one global factor, so a window on a screen with another scale gets the
+  main screen's.
+- Font styles come from the font files the system has: a family without a bold file shows regular text for Bold.
+- Linux arm64 is built but not yet tested on a device.
 
 ## Rebuild
 
@@ -63,4 +115,17 @@ The natives must be built from the same nativebuild commit as the VL.ImGui they 
 
 ## License
 
-MIT (see LICENSE). The bundled libraries are under their own licenses, see THIRD-PARTY-NOTICES.md.
+VL.ImGui.CrossPlatform is MIT licensed and free to use, see [LICENSE](LICENSE).
+
+**In short:** you may use, change and sell it and what you build with it, also in closed-source commercial projects.
+Keep the copyright notice, and ship the third-party notices with your app. No warranty.
+
+**vvvv:** the MIT license covers this package only. vvvv has its own license: free for evaluation, non-commercial
+use, FOSS development and teaching; any commercial use, including academic research and NPOs, needs a per-developer
+license. See [vvvv licensing](https://vvvv.org/licensing/).
+
+The native libraries are Dear ImGui and cimgui (MIT) with the stb libraries (MIT / public domain); the Linux builds
+link in LLVM's libc++ (Apache 2.0 with LLVM Exceptions). The help's example font is Inter (SIL Open Font License 1.1).
+See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+This is an independent project, not made or endorsed by the vvvv group.
