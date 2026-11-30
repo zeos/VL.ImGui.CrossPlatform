@@ -8,6 +8,9 @@
        needed there.
     2. A warning when the ImGui.NET.dll that VL.ImGui ships has another version than the one these natives were built
        for: a mismatched cimgui crashes ImGui on macOS and Linux. Opt out with VLImGuiCrossPlatformCheck=false.
+    3. Exports take the font files (.ttf, .otf, .ttc) of a Fonts folder next to the exported patch along, into a Fonts
+       folder next to the app, so FontFile (Cross-Platform) finds them at the same relative path. Opt out with
+       VLImGuiCrossPlatformCopyFonts=false; VLImGuiCrossPlatformFontsDir names another folder.
 
     VLImGuiCrossPlatformImGuiNetVersion comes from build/VL.ImGui.CrossPlatform.props, written at pack time.
   -->
@@ -55,5 +58,22 @@
     <Warning Code="VLIMGUICP001"
              Condition="'$(_VLImGuiNetVersion)' != '' And '$(_VLImGuiNetVersion)' != '$(VLImGuiCrossPlatformImGuiNetVersion)'"
              Text="VL.ImGui ships ImGui.NET $(_VLImGuiNetVersion), but the macOS/Linux libcimgui of VL.ImGui.CrossPlatform was built for ImGui.NET $(VLImGuiCrossPlatformImGuiNetVersion). ImGui will likely crash on macOS and Linux: update VL.ImGui.CrossPlatform to the version matching VL.ImGui. Set VLImGuiCrossPlatformCheck=false to silence this." />
+  </Target>
+
+  <!-- 3. Fonts. vvvv's export project imports <Patch>.props from the patch's folder; that import gives the folder. -->
+  <Target Name="_VLImGuiCrossPlatformFonts" BeforeTargets="AssignTargetPaths"
+          Condition="'$(VLImGuiCrossPlatformCopyFonts)' != 'false'">
+    <PropertyGroup>
+      <_VLImGuiCrossPlatformPatchDir Condition="'$(VLImGuiCrossPlatformFontsDir)' == ''">$([System.Text.RegularExpressions.Regex]::Match($([System.IO.File]::ReadAllText('$(MSBuildProjectFullPath)')), '(?&lt;=&lt;Import Project=")[^"]*(?=[\\/]$([System.Text.RegularExpressions.Regex]::Escape('$(MSBuildProjectName)'))\.props")'))</_VLImGuiCrossPlatformPatchDir>
+      <_VLImGuiCrossPlatformFontsDir Condition="'$(VLImGuiCrossPlatformFontsDir)' != ''">$([MSBuild]::EnsureTrailingSlash('$(VLImGuiCrossPlatformFontsDir)'))</_VLImGuiCrossPlatformFontsDir>
+      <_VLImGuiCrossPlatformFontsDir Condition="'$(VLImGuiCrossPlatformFontsDir)' == '' And '$(_VLImGuiCrossPlatformPatchDir)' != ''">$([MSBuild]::NormalizeDirectory('$(MSBuildProjectDirectory)', '$(_VLImGuiCrossPlatformPatchDir)', 'Fonts'))</_VLImGuiCrossPlatformFontsDir>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(_VLImGuiCrossPlatformFontsDir)' != '' And Exists('$(_VLImGuiCrossPlatformFontsDir)')">
+      <_VLImGuiCrossPlatformFont Include="$(_VLImGuiCrossPlatformFontsDir)**\*.ttf;$(_VLImGuiCrossPlatformFontsDir)**\*.otf;$(_VLImGuiCrossPlatformFontsDir)**\*.ttc;$(_VLImGuiCrossPlatformFontsDir)**\*.txt;$(_VLImGuiCrossPlatformFontsDir)**\*.md" />
+      <None Include="@(_VLImGuiCrossPlatformFont)" Link="Fonts\%(RecursiveDir)%(Filename)%(Extension)"
+            CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+    <Message Importance="high" Condition="'@(_VLImGuiCrossPlatformFont)' != ''"
+             Text="VL.ImGui.CrossPlatform: fonts from $(_VLImGuiCrossPlatformFontsDir) go along into Fonts: @(_VLImGuiCrossPlatformFont->'%(RecursiveDir)%(Filename)%(Extension)', ', ')" />
   </Target>
 </Project>

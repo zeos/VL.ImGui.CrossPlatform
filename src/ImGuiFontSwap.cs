@@ -47,6 +47,9 @@ public static class ImGuiFontSwap
     /// <summary>
     /// <see cref="Check"/>, returning how many regions had their fonts built again (0 most frames), e.g. to log the fonts.
     /// </summary>
+    /// <summary>VL_IMGUI_CROSSPLATFORM_LOG=1: each rebuild of a region's fonts on the console (which fonts, from which file).</summary>
+    internal static readonly bool s_log = Environment.GetEnvironmentVariable("VL_IMGUI_CROSSPLATFORM_LOG") == "1";
+
     public static int Swap(ILayer? root)
     {
         if (root is null)
@@ -63,8 +66,13 @@ public static class ImGuiFontSwap
         var rebuilt = 0;
         foreach (var region in regions.Found)
         {
-            if (s_states.GetValue(region, static r => new RegionState(r)).Check())
+            var state = s_states.GetValue(region, static r => new RegionState(r));
+            if (state.Check())
+            {
                 rebuilt++;
+                if (s_log)
+                    System.Console.Write($"VL.ImGui.CrossPlatform: ImGui fonts built again: {state.FontNames()}{Environment.NewLine}");
+            }
         }
         return rebuilt;
     }
@@ -170,6 +178,16 @@ public static class ImGuiFontSwap
         int _fontCount = -1;
         int _registryVersion = -1;
         Spread<FontConfig?>? _configs;
+
+        /// <summary>The debug names of the region's fonts (file or family, then the FontConfig), comma separated.</summary>
+        public string FontNames()
+        {
+            var fonts = _accessors.Io(region).Fonts.Fonts;
+            var names = new string[fonts.Size];
+            for (var i = 0; i < fonts.Size; i++)
+                names[i] = $"{fonts[i].GetDebugName()} {fonts[i].FontSize:0.#} px";
+            return string.Join(", ", names);
+        }
 
         /// <summary>True when the fonts were built again this frame.</summary>
         public bool Check()
