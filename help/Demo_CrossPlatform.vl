@@ -27,7 +27,7 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="dHhEgPvxUm0MomgtgzhclE" Bounds="40,70,520,63" ShowValueBox="true" isIOBox="true" Value="FontFile (Cross-Platform) loads Fonts/Inter-Regular.ttf, next to this patch, as the family Inter, and its Font Config goes to the ImGui region's Fonts pin: the UI is in Inter on Windows, macOS and Linux, sharp at the display's scale. Exports take the Fonts folder along. Renderer (Cross-Platform), from VL.Skia.Renderer.CrossPlatform, draws the region; the text below shows what it runs on.">
+          <Pad Id="dHhEgPvxUm0MomgtgzhclE" Bounds="40,70,524,92" ShowValueBox="true" isIOBox="true" Value="FontFile (Cross-Platform) loads Fonts/Inter-Regular.ttf, next to this patch, as the family Inter, and its Font Config goes to the ImGui region's Fonts pin: the UI is in Inter on Windows, macOS and Linux, sharp at the display's scale. Exports take the Fonts folder along. Renderer (Cross-Platform), from VL.Skia.Renderer.CrossPlatform, draws the region; the text below shows what it runs on.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
@@ -45,12 +45,12 @@
               <p:stringtype p:Assembly="VL.Core" p:Type="VL.Core.StringType">Comment</p:stringtype>
             </p:ValueBoxSettings>
           </Pad>
-          <Pad Id="W2DXu07EbSD5A7c8jAGUvy" Comment="Path" Bounds="111,160,160,15" ShowValueBox="true" isIOBox="true" Value="Fonts\Inter-Regular.ttf">
+          <Pad Id="W2DXu07EbSD5A7c8jAGUvy" Comment="Path" Bounds="-56,220,160,15" ShowValueBox="true" isIOBox="true" Value="Fonts\Inter-Regular.ttf">
             <p:TypeAnnotation LastCategoryFullName="IO" LastDependency="CoreLibBasics.vl">
               <Choice Kind="TypeFlag" Name="Path" />
             </p:TypeAnnotation>
           </Pad>
-          <Node Bounds="62,180,165,19" Id="rxyiRen5r94IcnBvbsPAgV">
+          <Node Bounds="-98,260,165,19" Id="rxyiRen5r94IcnBvbsPAgV">
             <p:NodeReference LastCategoryFullName="ImGui" LastDependency="VL.ImGui.CrossPlatform.dll">
               <Choice Kind="NodeFlag" Name="Node" Fixed="true" />
               <Choice Kind="ProcessAppFlag" Name="FontFile (Cross-Platform)" />
@@ -64,7 +64,7 @@
             <Pin Id="KqOeOSesq5XNqKoubwHpnh" Name="Typeface" Kind="OutputPin" />
             <Pin Id="Fc9mXr4QzB7tLw2NpVk6Hs" Name="Font Config" Kind="OutputPin" />
           </Node>
-          <Pad Id="0c8SBoX6j9Mm210hVd2qjI" Bounds="182,251,314,46" ShowValueBox="true" isIOBox="true" Value="Size: the ImGui font size, as FontConfig's. Font Config: for the region's Fonts pin. Typeface: the same font for Skia text.">
+          <Pad Id="0c8SBoX6j9Mm210hVd2qjI" Bounds="182,251,318,93" ShowValueBox="true" isIOBox="true" Value="Size: the ImGui font size, as FontConfig's. Font Config: for the region's Fonts pin. Typeface: the same font for Skia text.">
             <p:TypeAnnotation LastCategoryFullName="Primitive" LastDependency="VL.CoreLib.vl">
               <Choice Kind="TypeFlag" Name="String" />
             </p:TypeAnnotation>
