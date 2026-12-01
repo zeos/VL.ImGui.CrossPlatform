@@ -47,7 +47,7 @@
     <!-- The one NuGet dependency: the companion renderer, so that adding this package brings Renderer (Cross-Platform) for
          the demo and for windows on macOS and Linux. Nothing here uses it in code (no assembly reference); a class library
          copies none of its files into lib/. -->
-    <PackageReference Include="VL.Skia.Renderer.CrossPlatform" Version="0.1.0" PrivateAssets="none" />
+    <PackageReference Include="VL.Skia.Renderer.CrossPlatform" Version="0.1.1" PrivateAssets="none" />
   </ItemGroup>
 
   <ItemGroup>

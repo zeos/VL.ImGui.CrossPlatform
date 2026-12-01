@@ -51,9 +51,10 @@ Add it to a patch that uses VL.ImGui; nothing else to set up.
 ## Fonts
 
 - **By name:** a FontConfig's Family Name is looked up in the system's fonts. Windows names map to their usual
-  counterparts: Segoe UI to Helvetica Neue (macOS) or DejaVu Sans (Linux), Consolas to Menlo or DejaVu Sans Mono, and
-  Arial, Times New Roman and Courier New to the matching or metric-compatible fonts. Without a FontConfig the region
-  gets the system's UI font.
+  counterparts: Consolas to Menlo or DejaVu Sans Mono, and Arial, Times New Roman and Courier New to the matching or
+  metric-compatible fonts. Segoe UI, VL.ImGui's default, becomes Inter: the system's, else the copy in this package
+  (Inter 4.1 Regular, SIL Open Font License), so the UI looks the same on every Mac and Linux. Without a FontConfig the
+  region gets that default too.
 - **From a file:** put the file in a `Fonts` folder next to the patch, point FontFile (Cross-Platform) at it (Path
   `Fonts/MyFont.ttf`) and connect its Font Config to the region's Fonts pin (through FromValue, or Cons with other
   fonts). The same font then shows on every system. Use Font Config rather than a FontConfig node: FontConfig's Family
