@@ -19,7 +19,7 @@
     <!-- The package version: the Dear ImGui version these natives match (native/VERSION, three parts) and our own
          revision as the fourth part (1.90.0.1, 1.90.0.2, ...), with PackagePrerelease while it is a preview. The guard
          compares VL.ImGui's ImGui.NET with IMGUI_NET_VERSION in native/VERSION, not with this version. -->
-    <PackageRevision>2</PackageRevision>
+    <PackageRevision>3</PackageRevision>
     <PackagePrerelease></PackagePrerelease>
     <_NativeVersionFile>$([System.IO.File]::ReadAllText('$(RepoRoot)native\VERSION'))</_NativeVersionFile>
     <ImGuiNetVersion>$([System.Text.RegularExpressions.Regex]::Match($(_NativeVersionFile), 'IMGUI_NET_VERSION=[0-9.]+').Value.Replace('IMGUI_NET_VERSION=', ''))</ImGuiNetVersion>
@@ -57,6 +57,8 @@
     <None Include="..\LICENSE" Pack="true" PackagePath="\" />
     <None Include="..\docs\images\icon.png" Pack="true" PackagePath="\" Visible="false" />
     <None Include="..\help\**" Pack="true" PackagePath="help\%(RecursiveDir)%(Filename)%(Extension)" />
+    <!-- Segoe UI's stand-in on macOS and Linux (FontLookup.Bundled), OFL: THIRD-PARTY-NOTICES.md -->
+    <EmbeddedResource Include="..\help\Fonts\Inter-Regular.ttf" LogicalName="Inter-Regular.ttf" />
     <None Include="..\THIRD-PARTY-NOTICES.md" Pack="true" PackagePath="\" />
     <None Include="..\build\VL.ImGui.CrossPlatform.targets" Pack="true" PackagePath="build\;buildTransitive\" />
     <None Include="$(IntermediateOutputPath)VL.ImGui.CrossPlatform.props" Pack="true" PackagePath="build\;buildTransitive\" Visible="false" />

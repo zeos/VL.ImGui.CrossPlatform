@@ -19,7 +19,13 @@ public class FontTests(ITestOutputHelper output)
     public void Windows_names_map_to_their_counterparts_first()
     {
         var segoe = FontLookup.Candidates("Segoe UI").ToList();
-        Assert.Equal("Helvetica Neue", segoe[0]);
+        // Inter first: the system's or the bundled one, the same UI on every Mac and Linux
+        Assert.Equal("Inter", segoe[0]);
+        var bundled = FontLookup.Bundled();
+        Assert.NotNull(bundled);
+        Assert.True(bundled!.Length > 100_000);
+        Assert.Equal([0, 1, 0, 0], bundled[..4]); // a TrueType font
+        Assert.Equal("Helvetica Neue", segoe[1]);
         Assert.Contains("DejaVu Sans", segoe);
         Assert.Equal("Segoe UI", segoe[^2]);
         Assert.Equal("sans-serif", segoe[^1]);

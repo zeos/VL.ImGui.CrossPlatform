@@ -6,15 +6,16 @@ namespace VL.ImGui.CrossPlatform;
 /// <summary>
 /// Font data for the ImGui region where VL.ImGui finds no font by name (its lookup is DirectWrite, Windows only):
 /// files registered by Font File (Cross-Platform) first, then the system's fonts through SkiaSharp's font manager,
-/// with Windows family names mapped to their usual counterparts on macOS and Linux. Bytes are read once per family and
-/// style. Main thread.
+/// with Windows family names mapped to their usual counterparts on macOS and Linux. VL.ImGui's default, Segoe UI, becomes
+/// Inter: the system's if it has it, else the copy in this assembly (OFL), so the UI looks the same on every Mac and
+/// Linux. Bytes are read once per family and style. Main thread.
 /// </summary>
 internal static class FontLookup
 {
     /// <summary>Windows family names and what to ask for instead on macOS and Linux, in order.</summary>
     static readonly Dictionary<string, string[]> s_map = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["Segoe UI"] = ["Helvetica Neue", "Helvetica", "DejaVu Sans", "Liberation Sans", "Noto Sans", "sans-serif"],
+        ["Segoe UI"] = [BundledFamily, "Helvetica Neue", "Helvetica", "DejaVu Sans", "Liberation Sans", "Noto Sans", "sans-serif"],
         ["Tahoma"] = ["Helvetica Neue", "Helvetica", "DejaVu Sans", "Liberation Sans", "sans-serif"],
         ["Verdana"] = ["Verdana", "DejaVu Sans", "sans-serif"],
         ["Arial"] = ["Arial", "Helvetica", "Liberation Sans", "DejaVu Sans", "sans-serif"],
@@ -27,6 +28,24 @@ internal static class FontLookup
 
     /// <summary>The UI font where a region asks for none (VL.ImGui's default on Windows is the system's, Segoe UI).</summary>
     public const string DefaultFamily = "Segoe UI";
+
+    /// <summary>The family in this assembly (Inter 4.1 Regular, SIL Open Font License 1.1): Segoe UI's stand-in.</summary>
+    public const string BundledFamily = "Inter";
+
+    static byte[]? s_bundled;
+
+    /// <summary>The bundled Inter, read once from the assembly's resources.</summary>
+    internal static byte[]? Bundled()
+    {
+        if (s_bundled != null)
+            return s_bundled;
+        using var stream = typeof(FontLookup).Assembly.GetManifestResourceStream("Inter-Regular.ttf");
+        if (stream is null)
+            return null;
+        using var memory = new MemoryStream();
+        stream.CopyTo(memory);
+        return s_bundled = memory.ToArray();
+    }
 
     /// <summary>The names asked for, in order: a registered file's family as given, then the mapped ones, then the
     /// name itself, then the platform's sans-serif. Tests.</summary>
@@ -62,7 +81,13 @@ internal static class FontLookup
         {
             var key = (candidate, style);
             if (!s_cache.TryGetValue(key, out var found))
-                s_cache[key] = found = Load(candidate, style);
+            {
+                found = Load(candidate, style);
+                // Inter: the system's, else this assembly's (Regular for every style: ImGui has no synthetic bold)
+                if (found.Bytes is null && string.Equals(candidate, BundledFamily, StringComparison.OrdinalIgnoreCase))
+                    found = (Bundled(), 0);
+                s_cache[key] = found;
+            }
             if (found.Bytes != null)
             {
                 (source, index) = (candidate, found.Index);
